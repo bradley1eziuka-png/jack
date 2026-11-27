@@ -1,0 +1,4 @@
+# Staging / pre-launch: do not index.
+# To go live, set seo.allowIndexing to true and seo.siteUrl in src/config/site.config.json.
+User-agent: *
+Disallow: /

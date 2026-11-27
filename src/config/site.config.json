@@ -1,0 +1,82 @@
+{
+  "business": {
+    "name": "Corridor Customs",
+    "legalName": "Corridor Customs LLC",
+    "shortName": "Corridor Customs",
+    "phone": "(248) 765-6740",
+    "email": "jackcorridor23@gmail.com",
+    "address": {
+      "street": "",
+      "city": "Howell",
+      "state": "MI",
+      "zip": ""
+    },
+    "serviceAreas": [
+      "Brighton, MI",
+      "South Lyon, MI",
+      "Fenton, MI",
+      "Holly, MI",
+      "Ann Arbor, MI",
+      "Plymouth, MI",
+      "Dexter, MI"
+    ],
+    "hours": [
+      {
+        "days": "Monday–Friday",
+        "hours": "8:00 AM – 5:00 PM"
+      }
+    ],
+    "social": {
+      "facebook": "",
+      "instagram": "",
+      "google": "",
+      "yelp": "",
+      "nextdoor": "",
+      "youtube": ""
+    },
+    "openingHours": [
+      {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
+  },
+  "branding": {
+    "logo": {
+      "src": "/brand/logo-horizontal.png",
+      "onDark": "/brand/logo-horizontal-white.png",
+      "alt": "Corridor Customs LLC"
+    },
+    "favicon": "/brand/favicon.ico"
+  },
+  "services": {
+    "enabled": ["kitchen", "bathroom", "basement", "handyman"],
+    "overrides": {}
+  },
+  "content": {
+    "hero": {},
+    "about": {},
+    "finalCta": {},
+    "testimonials": []
+  },
+  "seo": {
+    "siteUrl": "",
+    "title": "",
+    "description": "",
+    "ogImage": "/brand/og-image.jpg",
+    "locale": "en_US",
+    "allowIndexing": false,
+    "googleSiteVerification": ""
+  },
+  "form": {
+    "provider": "demo",
+    "formspreeId": "",
+    "webhookUrl": "",
+    "showDemoNotice": false
+  },
+  "legal": {
+    "privacyPath": "",
+    "termsPath": ""
+  }
+}
