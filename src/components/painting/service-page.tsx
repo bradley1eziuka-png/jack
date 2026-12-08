@@ -8,16 +8,19 @@ import {
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST, type ServiceConfig } from "@/lib/services-data";
+import { projectsForService } from "@/lib/projects";
 import { PhotoImg } from "./photo";
+import { ProgressStrip } from "./progress-strip";
+import { ProjectGrid } from "./project-gallery";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
 // Generates a complete service page from a single ServiceConfig so all four
 // service pages share one cohesive layout, voice, and visual system.
 export function ServicePage({ service }: { service: ServiceConfig }) {
-  // The feature photo already appears beside the intro, so don't repeat it in the gallery.
-  const rest = service.gallery.filter((p) => p.src !== service.featureImage.src);
-  const gallery = rest.length > 0 ? rest : service.gallery;
+  // Projects for this service only (never one shared gallery across all four pages).
+  const projects = projectsForService(service.key);
+  const progressions = projects.filter((p) => (p.stages?.length ?? 0) > 1);
   return (
     <>
       {/* ── Service hero ─────────────────────────────────────────────── */}
@@ -197,40 +200,34 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
       </section>
 
-      {/* ── Gallery ──────────────────────────────────────────────────── */}
-      <section className="section-pad bg-background">
-        <div className="mx-auto max-w-6xl px-6">
-          <SectionHeading
-            eyebrow="Our Work"
-            title="Photos From Our Projects"
-            description="Photographs from Corridor Customs projects."
-          />
-          <div
-            className={`mt-14 columns-1 gap-6 lg:gap-8 [&>*]:mb-6 lg:[&>*]:mb-8 ${gallery.length > 1 ? "sm:columns-2" : "mx-auto max-w-xl"}`}
-          >
-            {gallery.map((item) => (
-              <figure
-                key={item.src}
-                className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-border shadow-[0_2px_20px_-14px_rgba(0,0,0,0.18)]"
-              >
-                <PhotoImg
-                  photo={item}
-                  sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-                  className="h-auto w-full"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-primary/70 via-primary/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center gap-2 p-5 text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
-                  <span className="h-px w-6 bg-accent" />
-                  <span className="text-sm font-semibold tracking-wide">{item.label}</span>
-                </figcaption>
-              </figure>
-            ))}
+      {/* ── Projects ─────────────────────────────────────────────────── */}
+      {projects.length > 0 && (
+        <section className="section-pad bg-background">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading
+              eyebrow="Our Work"
+              title="Photos From Our Projects"
+              description="Photographs from Corridor Customs projects. Tap a project to see more photos."
+            />
+            <div className="mt-14">
+              <ProjectGrid projects={projects} />
+            </div>
+            {progressions.length > 0 && (
+              <div className="mx-auto mt-16 max-w-5xl space-y-8">
+                {progressions.map((p) => (
+                  <ProgressStrip key={p.id} project={p} />
+                ))}
+              </div>
+            )}
+            <div className="mt-12 text-center">
+              <a href="/our-work" className={ctaButton({ variant: "outline", size: "md" })}>
+                View All Projects
+                <ArrowRight className="size-4" />
+              </a>
+            </div>
           </div>
-          <p className="mt-6 text-center text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            {service.galleryNote}
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <section className="section-pad bg-secondary/40">

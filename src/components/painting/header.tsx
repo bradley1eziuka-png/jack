@@ -11,7 +11,7 @@ import { Logo } from "./logo";
 // route, including the service pages).
 const NAV_LINKS = [
   { label: "Home", href: "/#top" },
-  { label: "Our Work", href: "/#our-work" },
+  { label: "Our Work", href: "/our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Contact", href: "/#contact" },
 ];

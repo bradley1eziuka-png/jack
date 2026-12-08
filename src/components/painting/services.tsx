@@ -30,7 +30,7 @@ export function Services() {
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <PhotoImg
-                  photo={service.heroImage}
+                  photo={service.cardImage}
                   sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />

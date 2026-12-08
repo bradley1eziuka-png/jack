@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OurWorkRouteImport } from './routes/our-work'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServicesBasementRenovationsRouteImport } from './routes/services.basement-renovations'
 import { Route as ServicesBathroomRenovationsRouteImport } from './routes/services.bathroom-renovations'
@@ -19,6 +20,11 @@ import { Route as ServicesKitchenRenovationsRouteImport } from './routes/service
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurWorkRoute = OurWorkRouteImport.update({
+  id: '/our-work',
+  path: '/our-work',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceAreasRoute = ServiceAreasRouteImport.update({
@@ -53,6 +59,7 @@ const ServicesKitchenRenovationsRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
@@ -70,6 +78,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/our-work'
     | '/service-areas'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/our-work'
     | '/service-areas'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/our-work'
     | '/service-areas'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
@@ -105,6 +117,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OurWorkRoute: typeof OurWorkRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   ServicesBasementRenovationsRoute: typeof ServicesBasementRenovationsRoute
   ServicesBathroomRenovationsRoute: typeof ServicesBathroomRenovationsRoute
@@ -119,6 +132,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-work': {
+      id: '/our-work'
+      path: '/our-work'
+      fullPath: '/our-work'
+      preLoaderRoute: typeof OurWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service-areas': {
@@ -161,6 +181,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OurWorkRoute: OurWorkRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   ServicesBasementRenovationsRoute: ServicesBasementRenovationsRoute,
   ServicesBathroomRenovationsRoute: ServicesBathroomRenovationsRoute,

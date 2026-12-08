@@ -13,7 +13,7 @@ import { Logo } from "./logo";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/#top" },
-  { label: "Our Work", href: "/#our-work" },
+  { label: "Our Work", href: "/our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Areas We Serve", href: "/service-areas" },
   { label: "Contact", href: "/#contact" },

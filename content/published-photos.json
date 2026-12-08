@@ -1,0 +1,354 @@
+{
+  "_readme": "Photos published on the website. Run `python3 scripts/process-photos.py` to (re)generate public/images/projects/*.webp and src/lib/project-photos.generated.ts. `n` is the contact-sheet number of a file in the client's 'New images' folder (see docs/photo-inventory.json; originals are never modified). `box` = optional crop [left, top, right, bottom] as fractions of the orientation-corrected image. `screenshot: true` auto-crops phone-screenshot chrome (black bars, status bar, thumbnail strip). `gamma` > 1 gently lifts dark photos. `long` / `sm` = long-edge pixel sizes of the large and small WebP renditions. `blur` = list of [left, top, right, bottom] fractions of the full frame to blur for privacy (e.g. a person in a mirror).",
+  "photos": [
+    {
+      "key": "heroKitchenWide",
+      "n": 37,
+      "name": "hero-kitchen-renovation-wide",
+      "box": [0, 0, 1, 0.8333],
+      "long": 2000,
+      "noSm": true,
+      "q": 74,
+      "alt": "Renovated kitchen with white shaker cabinets, a stainless farmhouse sink under a window, a gas cooktop, and a patterned tile backsplash",
+      "label": "Kitchen Renovation",
+      "gamma": 1.1
+    },
+    {
+      "key": "heroKitchenPortrait",
+      "n": 37,
+      "name": "hero-kitchen-renovation-portrait",
+      "box": [0.3, 0, 0.86, 1],
+      "long": 1200,
+      "noSm": true,
+      "q": 74,
+      "alt": "Renovated kitchen with white shaker cabinets, a farmhouse sink, and a patterned tile backsplash",
+      "label": "Kitchen Renovation",
+      "gamma": 1.1
+    },
+    {
+      "key": "kitchenWideIsland",
+      "n": 35,
+      "name": "kitchen-renovation-white-cabinets-dark-island",
+      "alt": "Kitchen with white shaker cabinets, dark stone counters, a patterned tile backsplash, hardwood floors, and an island with two stools",
+      "label": "Kitchen Renovation",
+      "position": "50% 50%",
+      "box": [0.11, 0, 1, 1]
+    },
+    {
+      "key": "kitchenSinkCooktop",
+      "n": 37,
+      "name": "kitchen-renovation-farmhouse-sink-cooktop",
+      "alt": "Kitchen with a stainless farmhouse sink under a window, a gas cooktop, white cabinets, and a patterned tile backsplash",
+      "label": "Sink and Cooktop",
+      "position": "42% 50%"
+    },
+    {
+      "key": "kitchenBar",
+      "n": 38,
+      "name": "kitchen-beverage-bar-glass-front-cabinets",
+      "alt": "Beverage bar with glass-front white cabinets, floating wood shelves, a tile backsplash, dark counter, and a built-in beverage fridge",
+      "label": "Beverage Bar",
+      "position": "50% 45%",
+      "box": [0.09, 0, 1, 1]
+    },
+    {
+      "key": "kitchenBrownWall",
+      "n": 26,
+      "name": "kitchen-brown-cabinets-quartz-counter",
+      "box": [0, 0, 1, 0.8],
+      "alt": "Kitchen wall with dark brown shaker cabinets, brass pulls, a white quartz counter, and a handmade-style white tile backsplash",
+      "label": "Cabinets and Counters",
+      "position": "40% 50%"
+    },
+    {
+      "key": "kitchenBrownRange",
+      "n": 25,
+      "name": "kitchen-brown-cabinets-range-backsplash",
+      "alt": "Kitchen with dark brown cabinets, a white quartz counter, a gas range, and a white tile backsplash",
+      "label": "Range Wall",
+      "position": "60% 50%",
+      "box": [0, 0.34, 1, 1]
+    },
+    {
+      "key": "kitchenWalnutIsland",
+      "n": 16,
+      "name": "kitchen-walnut-butcher-block-island",
+      "screenshot": true,
+      "alt": "Kitchen with cream painted cabinets, stainless appliances, and a large island topped with dark butcher block",
+      "label": "Kitchen with Butcher-Block Island",
+      "position": "50% 45%"
+    },
+    {
+      "key": "showerCementBoard",
+      "n": 66,
+      "name": "shower-cement-board-installed",
+      "alt": "Shower alcove with cement backer board installed on the walls and a shower valve in place",
+      "label": "Cement Board"
+    },
+    {
+      "key": "showerWhiteTilingProgress",
+      "n": 67,
+      "name": "shower-white-tile-installation",
+      "alt": "Shower walls partly finished with vertical white stacked tile and a brass shower arm, with the floor still covered",
+      "label": "Tile Going Up"
+    },
+    {
+      "key": "showerWhiteFixtures",
+      "n": 68,
+      "name": "shower-white-tile-brass-fixtures",
+      "alt": "Shower with white vertical stacked tile, a brass shower head and valve, two brass shelves, and a white shower base",
+      "label": "Tile and Fixtures",
+      "position": "50% 32%"
+    },
+    {
+      "key": "showerWhiteGlass",
+      "n": 69,
+      "name": "shower-white-tile-glass-sliding-door",
+      "alt": "Shower with white vertical tile, brass hardware, brass shelves, and a frameless glass sliding door with a brass handle",
+      "label": "Glass Door Installed"
+    },
+    {
+      "key": "showerPanBacker",
+      "n": 57,
+      "name": "shower-pan-cement-board",
+      "alt": "Shower alcove with a white shower pan installed and cement backer board on the walls",
+      "label": "Shower Pan and Backer Board"
+    },
+    {
+      "key": "showerWaterproofing",
+      "n": 59,
+      "name": "shower-waterproofing-membrane",
+      "alt": "Shower walls coated in a pink waterproofing membrane around the shower valve and pipe stubs",
+      "label": "Waterproofing"
+    },
+    {
+      "key": "showerGrayTiling",
+      "n": 60,
+      "name": "shower-gray-tile-installation",
+      "alt": "Shower walls with large gray stone-look tile being installed, with spacers still in the joints",
+      "label": "Tile Installation"
+    },
+    {
+      "key": "showerGrayTiled",
+      "n": 61,
+      "name": "shower-gray-tile-installed",
+      "alt": "Shower walls finished in large-format gray stone-look tile with a linear drain channel at the top edge",
+      "label": "Tile Installed",
+      "position": "50% 40%"
+    },
+    {
+      "key": "bathTub",
+      "n": 94,
+      "name": "bathroom-remodel-soaking-tub-tile-surround",
+      "alt": "Bathroom with a corner soaking tub in a tiled surround, large white marble-look floor tile, a wood vanity, and a window",
+      "label": "Bathroom Remodel",
+      "position": "50% 55%"
+    },
+    {
+      "key": "powderRoom",
+      "n": 95,
+      "name": "powder-room-wallpaper-black-vanity",
+      "box": [0, 0.03, 0.72, 0.97],
+      "alt": "Powder room with blue floral wallpaper, white wainscoting, crown molding, a black vanity with brass hardware, and a wood-framed mirror",
+      "label": "Powder Room Remodel",
+      "position": "50% 42%"
+    },
+    {
+      "key": "basementFramingWide",
+      "n": 54,
+      "name": "basement-framing-coffered-ceiling",
+      "alt": "Basement with new wall framing for two doorways beneath a black coffered ceiling with recessed lights",
+      "label": "Framing"
+    },
+    {
+      "key": "basementDrywallUp",
+      "n": 55,
+      "name": "basement-drywall-installed-doorway-openings",
+      "alt": "Basement with drywall installed around two doorway openings beneath a black coffered ceiling",
+      "label": "Drywall Up"
+    },
+    {
+      "key": "basementWallsLatest",
+      "n": 56,
+      "name": "basement-gray-walls-doorway-openings",
+      "alt": "Basement with gray finished walls, two doorway openings, and a black coffered ceiling, with the floor not yet finished",
+      "label": "Latest Progress"
+    },
+    {
+      "key": "basementPaintedMain",
+      "n": 90,
+      "name": "basement-painted-walls-ceiling-floor",
+      "gamma": 1.3,
+      "alt": "Open basement with white painted walls, black painted ceiling joists, a steel support post, and a gray painted floor",
+      "label": "Painted Basement",
+      "position": "50% 60%",
+      "box": [0, 0.2, 1, 1]
+    },
+    {
+      "key": "basementPaintedWide",
+      "n": 82,
+      "name": "basement-painted-floor-utility-area",
+      "gamma": 1.12,
+      "alt": "Basement with white painted walls, black ceiling joists, a gray painted floor, and a doorway leading to a utility area",
+      "label": "Painted Basement",
+      "position": "50% 60%",
+      "box": [0, 0.04, 1, 1]
+    },
+    {
+      "key": "basementLaundryArea",
+      "n": 88,
+      "name": "basement-laundry-area-painted-floor",
+      "gamma": 1.1,
+      "alt": "Basement laundry area with a washer and dryer, a utility sink, white walls, and a gray painted floor with a drain",
+      "label": "Laundry Area"
+    },
+    {
+      "key": "basementVanity",
+      "n": 84,
+      "name": "basement-bathroom-vanity",
+      "gamma": 1.12,
+      "alt": "Small basement bathroom area with a white vanity and faucet, white walls, and a gray painted floor",
+      "label": "Basement Bathroom"
+    },
+    {
+      "key": "laundryProgress",
+      "n": 2,
+      "name": "laundry-room-counter-base-in-progress",
+      "alt": "Laundry room mid-project with a paneled counter base and framing boards going in above the washer and dryer",
+      "label": "In Progress"
+    },
+    {
+      "key": "laundryFinished",
+      "n": 65,
+      "name": "laundry-room-cabinets-butcher-block-counter",
+      "alt": "Laundry room with white shaker upper cabinets and a butcher-block counter over a washer and dryer, with a paneled base and tile floor",
+      "label": "Laundry Room Improvement",
+      "position": "50% 45%"
+    },
+    {
+      "key": "laundryShelving",
+      "n": 64,
+      "name": "laundry-room-storage-shelving-butcher-block",
+      "alt": "Laundry room wall with white upper cabinets and open cubby shelving with baskets beneath a butcher-block counter",
+      "label": "Cabinets and Shelving",
+      "position": "50% 50%"
+    },
+    {
+      "key": "nookCabinetsHung",
+      "n": 12,
+      "name": "kitchen-nook-wall-cabinets-hung",
+      "screenshot": true,
+      "alt": "Kitchen nook wall with a white upper cabinet hung and a base cabinet set in place beside a bench seat",
+      "label": "Cabinets Hung"
+    },
+    {
+      "key": "nookLatest",
+      "n": 8,
+      "name": "kitchen-nook-built-ins-latest-progress",
+      "screenshot": true,
+      "alt": "Kitchen nook with white cabinets, paneled wall, and built-in bench taking shape beside a round table and door to the patio",
+      "label": "Latest Progress"
+    },
+    {
+      "key": "closetDrawers",
+      "n": 74,
+      "name": "walk-in-closet-built-in-drawers-shelving",
+      "alt": "Walk-in closet with white built-in drawers, hanging space, shelving, and a hardwood floor with accent lighting along the base",
+      "label": "Walk-In Closet Built-Ins",
+      "position": "50% 50%"
+    },
+    {
+      "key": "closetEntry",
+      "n": 70,
+      "name": "walk-in-closet-built-in-shelving-hardwood",
+      "alt": "Narrow walk-in closet with floor-to-ceiling white built-in shelving, drawers, and a hardwood floor",
+      "label": "Closet Shelving"
+    },
+    {
+      "key": "closetCrownMolding",
+      "n": 63,
+      "name": "walk-in-closet-shelving-crown-molding",
+      "alt": "Walk-in closet with floor-to-ceiling white built-in shelving, drawers, crown molding, and a full-length mirror",
+      "label": "Walk-In Closet",
+      "blur": [[0.5, 0.35, 0.625, 0.585]]
+    },
+    {
+      "key": "pantry",
+      "n": 62,
+      "name": "pantry-corner-shelving-butcher-block",
+      "alt": "Corner pantry with white shelving and a butcher-block counter holding small appliances",
+      "label": "Pantry Shelving"
+    },
+    {
+      "key": "tileChecker",
+      "n": 31,
+      "name": "tile-floor-checkerboard-laundry-room",
+      "alt": "Checkerboard floor in large gray and white marble-look tile beside a washer and dryer",
+      "label": "Tile Flooring"
+    },
+    {
+      "key": "tileCheckerHall",
+      "n": 33,
+      "name": "tile-floor-checkerboard-doorway",
+      "alt": "Checkerboard floor in large gray and white marble-look tile running through a doorway",
+      "label": "Tile Flooring"
+    },
+    {
+      "key": "herringbone",
+      "n": 3,
+      "name": "herringbone-plank-flooring",
+      "alt": "Herringbone-pattern wood-look plank flooring in a finished room with a sliding glass door",
+      "label": "Herringbone Flooring",
+      "position": "50% 50%"
+    },
+    {
+      "key": "herringboneRoom",
+      "n": 5,
+      "name": "herringbone-plank-flooring-seating-area",
+      "alt": "Herringbone-pattern wood-look plank flooring across a room with a recliner, a chair, and a trunk against a green accent wall",
+      "label": "Herringbone Flooring"
+    },
+    {
+      "key": "entryBuiltIn",
+      "n": 15,
+      "name": "entry-built-in-bench-cubbies",
+      "screenshot": true,
+      "alt": "Entry with a white built-in bench with a wood seat, coat hooks, and open cubbies beside the front door",
+      "label": "Entry Built-In"
+    },
+    {
+      "key": "heroBathroomWide",
+      "name": "hero-bathroom-remodel-wide",
+      "n": 94,
+      "box": [0, 0.1, 1, 0.585],
+      "long": 1800,
+      "noSm": true,
+      "q": 70,
+      "alt": "",
+      "label": "Bathroom Remodel"
+    },
+    {
+      "key": "heroBasementWide",
+      "name": "hero-basement-renovation-wide",
+      "n": 82,
+      "box": [0, 0.32, 1, 0.8],
+      "long": 1800,
+      "gamma": 1.15,
+      "noSm": true,
+      "q": 70,
+      "alt": "",
+      "label": "Basement Renovation"
+    },
+    {
+      "key": "heroHomeWide",
+      "name": "hero-laundry-room-improvement-wide",
+      "n": 65,
+      "box": [0, 0.22, 1, 0.72],
+      "long": 1800,
+      "noSm": true,
+      "q": 70,
+      "alt": "",
+      "label": "Home Improvements"
+    }
+  ]
+}

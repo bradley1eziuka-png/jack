@@ -6,7 +6,8 @@
 4. Buy/connect domain; set `seo.siteUrl` and `seo.allowIndexing: true`; rebuild; submit sitemap. Regenerate `public/brand/og-image.jpg` is already branded; og:image becomes absolute once siteUrl is set.
 5. The business street address is intentionally NOT in the site or structured data. Add to `business.address.street` only if the owner confirms it's public.
 6. Add social URLs to `business.social` only when verified.
-7. Owner to confirm photo pairs/labels (see report) and approve use of all photos.
+7. Owner to review `docs/PHOTO-INVENTORY.md`: confirm project groupings marked `?`, which projects are finished vs in progress, and whether any photos are of commercial or non-advertised work (reserved, not published).
 8. The `@leadconnector/*` packages are build tooling in package.json/vite.config.ts, not customer-facing; swap for plain TanStack Start config if desired.
+9. **Dependency audit.** `npm audit` reports one open finding: `zod` (direct dependency, 3.25.76), "memory exhaustion validating oversized constrained collections" (GHSA-mrhx-c7xc-m3w5, high). The only fix is zod 4, a breaking major upgrade (it also touches `@hookform/resolvers`), so it was left for an approved change. Practical risk is low: zod only validates the trusted `site.config.json` (`src/config/schema.ts`), never visitor input. Everything else flagged earlier was fixed with in-range updates.
 
 See `SEO-NOTES.md` for the keyword map, indexing policy, and the go-live / Search Console checklist.

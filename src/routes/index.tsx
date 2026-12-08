@@ -4,7 +4,7 @@ import { SiteLayout } from "@/components/painting/site-layout";
 import { Hero } from "@/components/painting/hero";
 import { Services } from "@/components/painting/services";
 import { WhyChooseUs } from "@/components/painting/why-choose-us";
-import { Gallery } from "@/components/painting/gallery";
+import { ProjectsShowcase } from "@/components/painting/projects-showcase";
 import { Process } from "@/components/painting/process";
 import { Trust } from "@/components/painting/trust";
 import { Faq } from "@/components/painting/faq";
@@ -48,7 +48,7 @@ function Index() {
       <Hero />
       <Services />
       <WhyChooseUs />
-      <Gallery />
+      <ProjectsShowcase />
       <Process />
       <Trust />
       <Testimonials />

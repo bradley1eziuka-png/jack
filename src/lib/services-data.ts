@@ -19,6 +19,7 @@ export type ServiceBenefit = { title: string; description: string };
 export type ServiceFaq = { q: string; a: string };
 
 export interface ServiceConfig {
+  key: ServiceKey;
   slug: string;
   path: string;
   /** Short name used in navigation, cards, and the form. */
@@ -36,13 +37,13 @@ export interface ServiceConfig {
   planning: { title: string; points: string[] };
   benefits: ServiceBenefit[];
   process: ServiceStep[];
-  gallery: Photo[];
   faqs: ServiceFaq[];
+  /** Wide background for the service page hero (decorative). */
   heroImage: Photo;
-  /** Photo for the explanation block (defaults to hero). */
+  /** Photo beside the explanation block. */
   featureImage: Photo;
-  /** Whether the gallery shows work in progress rather than finished rooms. */
-  galleryNote: string;
+  /** Photo for this service's card on the home page (4:3 frame). */
+  cardImage: Photo;
 }
 
 const SHARED_PROCESS: ServiceStep[] = [
@@ -106,7 +107,6 @@ const BASE_SERVICES = {
       },
     ],
     process: SHARED_PROCESS,
-    gallery: [PHOTOS.kitchen, PHOTOS.cabinetryBench],
     faqs: [
       {
         q: "How do I get started with a kitchen renovation?",
@@ -121,10 +121,9 @@ const BASE_SERVICES = {
         a: "Yes. Some homeowners want a full renovation and others want a few focused updates. Tell us what you have in mind and we'll talk through the options.",
       },
     ],
-    heroImage: PHOTOS.kitchen,
-    featureImage: PHOTOS.kitchen,
-    galleryNote:
-      "Photographs from Corridor Customs projects. The cabinetry shot was taken during installation.",
+    heroImage: PHOTOS.heroKitchenWide,
+    featureImage: PHOTOS.kitchenWideIsland,
+    cardImage: PHOTOS.kitchenWideIsland,
   },
 
   bathroom: {
@@ -168,7 +167,6 @@ const BASE_SERVICES = {
       },
     ],
     process: SHARED_PROCESS,
-    gallery: [PHOTOS.showerWhite, PHOTOS.showerGray],
     faqs: [
       {
         q: "How do I get started with a bathroom renovation?",
@@ -183,9 +181,9 @@ const BASE_SERVICES = {
         a: "Tiled showers are part of the work shown in our photos. Tell us about your bathroom and what you'd like to change, and we'll talk through what's possible.",
       },
     ],
-    heroImage: PHOTOS.showerWhite,
-    featureImage: PHOTOS.showerGray,
-    galleryNote: "Photographs from Corridor Customs projects.",
+    heroImage: PHOTOS.heroBathroomWide,
+    featureImage: PHOTOS.showerWhiteFixtures,
+    cardImage: PHOTOS.bathTub,
   },
 
   basement: {
@@ -229,7 +227,6 @@ const BASE_SERVICES = {
       },
     ],
     process: SHARED_PROCESS,
-    gallery: [PHOTOS.basementWalls, PHOTOS.basementFraming],
     faqs: [
       {
         q: "What should I consider when planning a basement renovation?",
@@ -244,10 +241,9 @@ const BASE_SERVICES = {
         a: "Use the form on our home page or call (248) 765-6740. A few details about the space and your goals is all you need to begin.",
       },
     ],
-    heroImage: PHOTOS.basementWalls,
-    featureImage: PHOTOS.basementFraming,
-    galleryNote:
-      "Photographs from a Corridor Customs basement project, taken while work was in progress.",
+    heroImage: PHOTOS.heroBasementWide,
+    featureImage: PHOTOS.basementPaintedMain,
+    cardImage: PHOTOS.basementPaintedMain,
   },
 
   handyman: {
@@ -291,7 +287,6 @@ const BASE_SERVICES = {
       },
     ],
     process: SHARED_PROCESS,
-    gallery: [PHOTOS.laundryDone, PHOTOS.closet, PHOTOS.cabinetryBench],
     faqs: [
       {
         q: "Can I request help with a smaller home improvement project?",
@@ -306,12 +301,11 @@ const BASE_SERVICES = {
         a: "Home repairs, maintenance, and smaller home improvement projects. If you're not sure whether your project fits, just ask.",
       },
     ],
-    heroImage: PHOTOS.laundryDone,
-    featureImage: PHOTOS.closet,
-    galleryNote:
-      "Home improvement photographs from Corridor Customs projects. The cabinetry shot was taken during installation.",
+    heroImage: PHOTOS.heroHomeWide,
+    featureImage: PHOTOS.closetDrawers,
+    cardImage: PHOTOS.laundryFinished,
   },
-} satisfies Record<ServiceKey, ServiceConfig>;
+} satisfies Record<ServiceKey, Omit<ServiceConfig, "key">>;
 
 // Apply title/description overrides from site.config.json.
 export const SERVICES = Object.fromEntries(
@@ -321,6 +315,7 @@ export const SERVICES = Object.fromEntries(
       key,
       {
         ...base,
+        key: key as ServiceKey,
         ...(o.title ? { title: o.title } : {}),
         ...(o.shortDescription ? { shortDescription: o.shortDescription } : {}),
       },

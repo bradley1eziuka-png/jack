@@ -9,9 +9,9 @@ export function FinalCta() {
     <section className="relative isolate overflow-hidden bg-primary">
       <div className="absolute inset-0 -z-10">
         <img
-          src={PHOTOS.kitchen.src}
-          width={PHOTOS.kitchen.width}
-          height={PHOTOS.kitchen.height}
+          src={PHOTOS.kitchenWideIsland.src}
+          width={PHOTOS.kitchenWideIsland.width}
+          height={PHOTOS.kitchenWideIsland.height}
           alt=""
           aria-hidden
           loading="lazy"
