@@ -9,7 +9,7 @@ import { SectionHeading } from "./section-heading";
 // Homepage "Our Work": a short, curated set of distinct projects (one cover per
 // project, more photos in the viewer) plus two start-to-finish progressions.
 // The full collection lives on /our-work.
-const PROGRESSIONS = ["BATH-01", "BSMT-01"]
+const PROGRESSIONS = ["BATH-03", "BSMT-01"]
   .map((id) => PROJECTS.find((p) => p.id === id))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 

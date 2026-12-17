@@ -15,6 +15,7 @@
 
 import type { ServiceKey } from "@/config";
 import { PHOTOS, type Photo } from "./photos";
+import { VIDEOS, type ProjectVideo } from "./project-videos";
 
 export type ProjectCategory = "kitchen" | "bathroom" | "basement" | "home";
 
@@ -48,6 +49,13 @@ export type Project = {
    * differ, so no slider). Labels describe only what each photo shows.
    */
   stages?: ProjectStage[];
+  /**
+   * Optional full chronological photo order for the viewer (original conditions →
+   * finished work). When absent, the viewer lists stages, then the cover, then `more`.
+   */
+  sequence?: Photo[];
+  /** Click-to-play videos, listed in the viewer after the photographs. */
+  videos?: ProjectVideo[];
   /** Show on the homepage. */
   featured: boolean;
   /** Sort order within lists (lower first). */
@@ -139,7 +147,7 @@ const RAW_PROJECTS: Project[] = [
       "Floral wallpaper, white wainscoting and crown molding, and a black vanity with brass hardware.",
     cover: PHOTOS.powderRoom,
     more: [],
-    featured: true,
+    featured: false,
     order: 21,
     services: ["bathroom"],
   },
@@ -147,13 +155,36 @@ const RAW_PROJECTS: Project[] = [
     id: "BATH-03",
     title: "Bathroom Remodel with Soaking Tub",
     category: "bathroom",
-    status: "completed",
+    status: "unconfirmed",
     summary:
-      "A corner soaking tub in a tiled surround, large marble-look floor tile, and a wood vanity.",
-    cover: PHOTOS.bathTub,
+      "A bathroom with a corner soaking tub, large marble-look floor tile, a wood vanity and a tiled shower, photographed at several stages of the work.",
+    cover: PHOTOS.bathFinishedWide,
     more: [],
-    featured: false,
-    order: 22,
+    stages: [
+      { label: "Earlier Photo", photo: PHOTOS.bathBeforeShower },
+      { label: "Tile Going Up", photo: PHOTOS.bathShowerTileUp },
+      { label: "Tile Installed", photo: PHOTOS.bathShowerTileDone },
+      { label: "With Glass Door", photo: PHOTOS.bathFinishedShower },
+    ],
+    sequence: [
+      PHOTOS.bathBeforeVanity,
+      PHOTOS.bathBeforeShower,
+      PHOTOS.bathShowerTileUp,
+      PHOTOS.bathFloorTile,
+      PHOTOS.bathVanityTubDeck,
+      PHOTOS.bathShowerWallTile,
+      PHOTOS.bathShowerTileDone,
+      PHOTOS.bathFinishedWide,
+      PHOTOS.bathTub,
+      PHOTOS.bathFinishedTub,
+      PHOTOS.bathFinishedVanity,
+      PHOTOS.bathFinishedShower,
+      PHOTOS.bathFinishedShowerDetail,
+      PHOTOS.bathFinishedToiletRoom,
+    ],
+    videos: [VIDEOS.showerWalkthrough, VIDEOS.vanityTubInProgress],
+    featured: true,
+    order: 19,
     services: ["bathroom"],
   },
   {
@@ -332,6 +363,7 @@ export const PROJECTS: Project[] = [...RAW_PROJECTS].sort(
  * other photos follow.
  */
 export function projectPhotos(project: Project): Photo[] {
+  if (project.sequence) return project.sequence;
   const seen = new Set<string>();
   const out: Photo[] = [];
   const staged = (project.stages ?? []).map((s) => s.photo);

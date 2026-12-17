@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Images, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Images, Play, X } from "lucide-react";
 
 import { CATEGORY_LABELS, projectPhotos, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import type { Photo } from "@/lib/photos";
+import type { ProjectVideo } from "@/lib/project-videos";
 import { PhotoImg } from "./photo";
 import { ctaButton } from "./buttons";
 
@@ -45,7 +46,7 @@ export function ProjectCard({
   /** Load immediately (cards that are visible without scrolling). */
   eager?: boolean;
 }) {
-  const count = projectPhotos(project).length;
+  const count = projectPhotos(project).length + (project.videos?.length ?? 0);
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_2px_20px_-12px_rgba(0,0,0,0.14)] transition-all duration-300 focus-within:ring-2 focus-within:ring-brand/40 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(0,0,0,0.3)]">
       <div className="relative aspect-[4/5] overflow-hidden">
@@ -75,7 +76,12 @@ export function ProjectCard({
             aria-haspopup="dialog"
           >
             {project.title}
-            <span className="sr-only">, view {count > 1 ? `${count} photos` : "photo"}</span>
+            <span className="sr-only">
+              , view{" "}
+              {count > 1
+                ? `${count} photos${project.videos?.length ? " and videos" : ""}`
+                : "photo"}
+            </span>
           </button>
         </h3>
         <p className="mt-2 hidden flex-1 text-sm leading-relaxed text-muted-foreground sm:block">
@@ -110,12 +116,39 @@ export function ProjectGrid({
   );
 }
 
+type Item = { kind: "photo"; photo: Photo } | { kind: "video"; video: ProjectVideo };
+
+// Click-to-play project video: native controls, no autoplay, and nothing but the
+// poster is downloaded until the visitor presses play. The clips have no audio.
+export function VideoPlayer({ video, className }: { video: ProjectVideo; className?: string }) {
+  return (
+    <video
+      controls
+      playsInline
+      preload="none"
+      poster={video.poster}
+      width={video.width}
+      height={video.height}
+      aria-label={`${video.label}. ${video.description}`}
+      className={className}
+    >
+      <source src={video.src} type="video/mp4" />
+      Your browser can't play this video.
+    </video>
+  );
+}
+
 // Modal photo viewer built on the native <dialog> element, which supplies the
 // focus trap, Escape-to-close and an inert background. Large photos load only
 // once a project is opened; thumbnails use the small renditions.
 export function ProjectLightbox({ project, onClose }: { project: Project; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const photos = projectPhotos(project);
+  // Photographs first, then any videos (click-to-play, never preloaded).
+  const items: Item[] = [
+    ...photos.map((photo): Item => ({ kind: "photo", photo })),
+    ...(project.videos ?? []).map((video): Item => ({ kind: "video", video })),
+  ];
   // Open on the project's cover photo.
   const [index, setIndex] = useState(() =>
     Math.max(
@@ -123,8 +156,11 @@ export function ProjectLightbox({ project, onClose }: { project: Project; onClos
       photos.findIndex((p) => p.src === project.cover.src),
     ),
   );
-  const photo = photos[index] ?? photos[0]!;
-  const stageLabel = project.stages?.find((s) => s.photo.src === photo.src)?.label ?? photo.label;
+  const item = items[index] ?? items[0]!;
+  const stageLabel =
+    item.kind === "video"
+      ? item.video.label
+      : (project.stages?.find((s) => s.photo.src === item.photo.src)?.label ?? item.photo.label);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -140,8 +176,8 @@ export function ProjectLightbox({ project, onClose }: { project: Project; onClos
   }, []);
 
   const step = useCallback(
-    (delta: number) => setIndex((i) => (i + delta + photos.length) % photos.length),
-    [photos.length],
+    (delta: number) => setIndex((i) => (i + delta + items.length) % items.length),
+    [items.length],
   );
 
   // Horizontal swipe on touch screens (the arrow buttons remain available).
@@ -154,7 +190,7 @@ export function ProjectLightbox({ project, onClose }: { project: Project; onClos
     const start = touchStart.current;
     const t = e.changedTouches[0];
     touchStart.current = null;
-    if (!start || !t || photos.length < 2) return;
+    if (!start || !t || items.length < 2) return;
     const dx = t.clientX - start.x;
     const dy = t.clientY - start.y;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
@@ -202,15 +238,23 @@ export function ProjectLightbox({ project, onClose }: { project: Project; onClos
           onTouchEnd={onTouchEnd}
           className="relative flex min-h-0 flex-1 items-center justify-center bg-secondary/60 p-3 sm:p-5"
         >
-          <img
-            key={photo.src}
-            src={photo.src}
-            width={photo.width}
-            height={photo.height}
-            alt={photo.alt}
-            className="max-h-[56svh] w-auto max-w-full rounded-lg object-contain sm:max-h-[60svh]"
-          />
-          {photos.length > 1 && (
+          {item.kind === "photo" ? (
+            <img
+              key={item.photo.src}
+              src={item.photo.src}
+              width={item.photo.width}
+              height={item.photo.height}
+              alt={item.photo.alt}
+              className="max-h-[56svh] w-auto max-w-full rounded-lg object-contain sm:max-h-[60svh]"
+            />
+          ) : (
+            <VideoPlayer
+              key={item.video.src}
+              video={item.video}
+              className="max-h-[56svh] w-auto max-w-full rounded-lg bg-black object-contain sm:max-h-[60svh]"
+            />
+          )}
+          {items.length > 1 && (
             <>
               <button
                 type="button"
@@ -236,42 +280,57 @@ export function ProjectLightbox({ project, onClose }: { project: Project; onClos
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
             <p className="text-sm font-semibold text-primary" aria-live="polite">
               {stageLabel}
-              {photos.length > 1 && (
+              {items.length > 1 && (
                 <span className="ml-2 font-normal text-muted-foreground">
-                  <span className="sr-only">, photo </span>
-                  {index + 1} of {photos.length}
+                  <span className="sr-only">, item </span>
+                  {index + 1} of {items.length}
                 </span>
               )}
             </p>
-            <p className="text-sm text-muted-foreground">{project.summary}</p>
+            <p className="text-sm text-muted-foreground">
+              {item.kind === "video" ? item.video.description : project.summary}
+            </p>
           </div>
-          {photos.length > 1 && (
-            <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Project photos">
-              {photos.map((p, i) => (
-                <li key={p.src} className="shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setIndex(i)}
-                    aria-label={`Show photo ${i + 1}: ${p.label}`}
-                    aria-current={i === index}
-                    className={cn(
-                      "block overflow-hidden rounded-md border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
-                      i === index
-                        ? "border-brand"
-                        : "border-transparent opacity-70 hover:opacity-100",
-                    )}
-                  >
-                    <img
-                      src={p.srcSm}
-                      width={p.widthSm}
-                      height={Math.round((p.widthSm * p.height) / p.width)}
-                      alt=""
-                      loading="lazy"
-                      className="h-14 w-auto object-cover sm:h-16"
-                    />
-                  </button>
-                </li>
-              ))}
+          {items.length > 1 && (
+            <ul className="flex gap-2 overflow-x-auto pb-1" aria-label="Project photos and videos">
+              {items.map((it, i) => {
+                const isVideo = it.kind === "video";
+                const label = isVideo ? it.video.label : it.photo.label;
+                return (
+                  <li key={isVideo ? it.video.src : it.photo.src} className="shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={`Show ${isVideo ? "video" : "photo"} ${i + 1}: ${label}`}
+                      aria-current={i === index}
+                      className={cn(
+                        "relative block overflow-hidden rounded-md border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+                        i === index
+                          ? "border-brand"
+                          : "border-transparent opacity-70 hover:opacity-100",
+                      )}
+                    >
+                      <img
+                        src={isVideo ? it.video.poster : it.photo.srcSm}
+                        width={isVideo ? 720 : it.photo.widthSm}
+                        height={
+                          isVideo
+                            ? 1280
+                            : Math.round((it.photo.widthSm * it.photo.height) / it.photo.width)
+                        }
+                        alt=""
+                        loading="lazy"
+                        className="h-14 w-auto object-cover sm:h-16"
+                      />
+                      {isVideo && (
+                        <span className="absolute inset-0 flex items-center justify-center bg-black/30">
+                          <Play className="size-5 fill-white text-white" aria-hidden />
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           )}
           <a

@@ -37,3 +37,5 @@ Project status is `completed`, `in-progress` (shown with an **In Progress** badg
 ### Image sizes
 
 `scripts/process-photos.py` writes up to four renditions per photo: `-xs` (400px short edge, two-column phone cards), `-sm` (720px), `-md` (1080px, full-width phone cards) and the full size (1500px). The `srcset` is built from whatever exists (`photoSrcSet` in `src/lib/photos.ts`), and project cards scale `sizes` by how much of a landscape photo is cropped to fit the 4:5 card. Re-running the script is deterministic: unchanged photos produce identical files. Original photographs are only ever read, never modified.
+
+**Videos:** `scripts/process-videos.sh` (needs ffmpeg + cwebp) converts client clips to H.264 MP4 (720px wide, audio removed) with a WebP poster in `public/videos/`; entries live in `src/lib/project-videos.ts` and are attached to a project via its `videos` field. Players are click-to-play with `preload="none"`, appear in the project viewer, and in a lazily mounted "Project Videos" section on `/our-work`. A project's optional `sequence` sets the chronological photo order in the viewer.

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { ctaButton } from "./buttons";
 import { ProgressStrip } from "./progress-strip";
 import { ProjectGrid } from "./project-gallery";
+import { ProjectVideos } from "./project-videos";
 import { SectionHeading } from "./section-heading";
 
 type Filter = "all" | ProjectCategory;
@@ -19,6 +20,7 @@ export function OurWorkPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const shown = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
   const withStages = shown.filter((p) => (p.stages?.length ?? 0) > 1);
+  const withVideos = shown.filter((p) => (p.videos?.length ?? 0) > 0);
   const filters: { key: Filter; label: string }[] = [
     { key: "all", label: "All Projects" },
     ...ACTIVE_CATEGORIES.map((c) => ({ key: c, label: CATEGORY_LABELS[c] })),
@@ -119,7 +121,22 @@ export function OurWorkPage() {
         </section>
       )}
 
-      <section className="section-pad bg-background">
+      {withVideos.length > 0 && (
+        <section className="section-pad bg-background">
+          <div className="mx-auto max-w-6xl px-6">
+            <SectionHeading
+              eyebrow="Project Videos"
+              title="See the Work in Motion"
+              description="Two short clips from the bathroom project above: a shower walkthrough and a progress walkthrough taken while work was underway. Press play to watch; nothing downloads until you do."
+            />
+            <div className="mt-12">
+              <ProjectVideos projects={withVideos} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="section-pad bg-secondary/40">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <SectionHeading
             eyebrow="Our Services"
