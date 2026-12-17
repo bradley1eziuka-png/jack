@@ -1,6 +1,7 @@
 import { ArrowRight, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config";
+import { areaPageForName } from "@/lib/service-areas";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, LOCATION_LABEL } from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
@@ -42,10 +43,25 @@ export function ContactSection() {
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Based in Howell, Michigan, Corridor Customs provides residential renovation and home
               improvement services to homeowners throughout the surrounding communities, including{" "}
-              {siteConfig.business.serviceAreas
-                .map((a) => a.replace(/, MI$/, ""))
-                .join(", ")
-                .replace(/, ([^,]+)$/, ", and $1")}
+              {siteConfig.business.serviceAreas.map((a, i, all) => {
+                const name = a.replace(/, MI$/, "");
+                const page = areaPageForName(a);
+                return (
+                  <span key={a}>
+                    {i === 0 ? "" : i === all.length - 1 ? ", and " : ", "}
+                    {page ? (
+                      <a
+                        href={page.path}
+                        className="underline underline-offset-4 hover:text-primary"
+                      >
+                        {name}
+                      </a>
+                    ) : (
+                      name
+                    )}
+                  </span>
+                );
+              })}
               .{" "}
               <a
                 href="/service-areas"

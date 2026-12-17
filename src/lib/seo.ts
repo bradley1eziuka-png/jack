@@ -188,6 +188,23 @@ export function serviceJsonLd(service: ServiceConfig): JsonLd {
   };
 }
 
+/**
+ * Service-area page: the same Service the business provides, scoped to one city.
+ * Deliberately NOT a LocalBusiness: Corridor Customs has no office in the city.
+ */
+export function areaServiceJsonLd(area: { name: string; label: string; path: string; h1: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: area.h1,
+    serviceType: "Home remodeling",
+    description: `Kitchen, bathroom and basement renovations and handyman services for homeowners in ${area.label}.`,
+    ...(SITE_URL && { url: `${SITE_URL}${area.path}` }),
+    provider: businessRef(),
+    areaServed: { "@type": "City", name: area.label },
+  } satisfies JsonLd;
+}
+
 export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonLd {
   return {
     "@context": "https://schema.org",

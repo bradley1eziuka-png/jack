@@ -9,6 +9,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const config = JSON.parse(readFileSync(join(root, "src/config/site.config.json"), "utf8"));
 const siteUrl = (config.seo?.siteUrl ?? "").replace(/\/+$/, "");
 
+const areaPages = JSON.parse(
+  readFileSync(join(root, "src/config/service-area-pages.json"), "utf8"),
+).pages;
+
 const SERVICE_PATHS = {
   kitchen: "kitchen-renovations",
   bathroom: "bathroom-renovations",
@@ -40,6 +44,7 @@ const paths = [
   "/",
   "/service-areas",
   "/our-work",
+  ...areaPages.map((a) => `/service-areas/${a.slug}`),
   ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`),
 ];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

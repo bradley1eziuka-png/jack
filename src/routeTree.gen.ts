@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OurWorkRouteImport } from './routes/our-work'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
+import { Route as ServiceAreasAreaRouteImport } from './routes/service-areas_.$area'
 import { Route as ServicesBasementRenovationsRouteImport } from './routes/services.basement-renovations'
 import { Route as ServicesBathroomRenovationsRouteImport } from './routes/services.bathroom-renovations'
 import { Route as ServicesHandymanServicesRouteImport } from './routes/services.handyman-services'
@@ -30,6 +31,11 @@ const OurWorkRoute = OurWorkRouteImport.update({
 const ServiceAreasRoute = ServiceAreasRouteImport.update({
   id: '/service-areas',
   path: '/service-areas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasAreaRoute = ServiceAreasAreaRouteImport.update({
+  id: '/service-areas_/$area',
+  path: '/service-areas/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesBasementRenovationsRoute =
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
   '/service-areas': typeof ServiceAreasRoute
+  '/service-areas_/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/'
     | '/our-work'
     | '/service-areas'
+    | '/service-areas/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
     | '/services/handyman-services'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/'
     | '/our-work'
     | '/service-areas'
+    | '/service-areas/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
     | '/services/handyman-services'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/'
     | '/our-work'
     | '/service-areas'
+    | '/service-areas_/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
     | '/services/handyman-services'
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OurWorkRoute: typeof OurWorkRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
+  ServiceAreasAreaRoute: typeof ServiceAreasAreaRoute
   ServicesBasementRenovationsRoute: typeof ServicesBasementRenovationsRoute
   ServicesBathroomRenovationsRoute: typeof ServicesBathroomRenovationsRoute
   ServicesHandymanServicesRoute: typeof ServicesHandymanServicesRoute
@@ -146,6 +159,13 @@ declare module '@tanstack/react-router' {
       path: '/service-areas'
       fullPath: '/service-areas'
       preLoaderRoute: typeof ServiceAreasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas_/$area': {
+      id: '/service-areas_/$area'
+      path: '/service-areas/$area'
+      fullPath: '/service-areas/$area'
+      preLoaderRoute: typeof ServiceAreasAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/basement-renovations': {
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OurWorkRoute: OurWorkRoute,
   ServiceAreasRoute: ServiceAreasRoute,
+  ServiceAreasAreaRoute: ServiceAreasAreaRoute,
   ServicesBasementRenovationsRoute: ServicesBasementRenovationsRoute,
   ServicesBathroomRenovationsRoute: ServicesBathroomRenovationsRoute,
   ServicesHandymanServicesRoute: ServicesHandymanServicesRoute,

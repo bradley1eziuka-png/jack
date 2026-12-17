@@ -1,14 +1,9 @@
 import { ArrowRight, Check, ChevronRight, Phone } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST, type ServiceConfig } from "@/lib/services-data";
 import { projectsForService } from "@/lib/projects";
+import { FaqList } from "./faq-list";
 import { PhotoImg } from "./photo";
 import { ProgressStrip } from "./progress-strip";
 import { ProjectGrid } from "./project-gallery";
@@ -237,22 +232,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             title={`${service.title} FAQ`}
             description="Straightforward answers to help you feel ready to start your project."
           />
-          <Accordion type="single" collapsible className="mt-12 space-y-4">
-            {service.faqs.map((faq, i) => (
-              <AccordionItem
-                key={faq.q}
-                value={`item-${i}`}
-                className="rounded-xl border border-border bg-card px-6 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
-              >
-                <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqList faqs={service.faqs} />
         </div>
       </section>
 

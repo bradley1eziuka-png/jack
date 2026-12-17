@@ -20,7 +20,7 @@ npm run check      # pre-launch checklist
 - `vite` is pinned at 8.1.7. Vite 8.4.x currently needs a newer `rolldown` than the `overrides` entry in `package.json` (1.2.1), so upgrade both together and re-test the build.
 - Run `npm audit` after dependency changes; see the notes in LAUNCH-NOTES.md for what is intentionally left open.
 
-All business facts live in `src/config/site.config.json`; default copy in `src/config/defaults.ts`; services in `src/lib/services-data.ts`; photos in `src/lib/photos.ts`; portfolio projects in `src/lib/projects.ts`.
+All business facts live in `src/config/site.config.json`; default copy in `src/config/defaults.ts`; services in `src/lib/services-data.ts`; photos in `src/lib/photos.ts`; portfolio projects in `src/lib/projects.ts`; service-area city pages in `src/config/service-area-pages.json` (see SEO-NOTES.md).
 
 ## Before launch (see also LAUNCH-NOTES.md)
 

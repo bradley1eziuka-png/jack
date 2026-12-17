@@ -2,6 +2,7 @@ import { ArrowRight, ChevronRight, MapPin, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, LOCATION_LABEL } from "@/lib/site-config";
+import { areaPageForName } from "@/lib/service-areas";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 import { SectionHeading } from "./section-heading";
@@ -68,19 +69,36 @@ export function ServiceAreasPage() {
               {base}
               <span className="sr-only"> (home base)</span>
             </li>
-            {nearby.map((area) => (
-              <li
-                key={area}
-                className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground/85"
-              >
-                <MapPin className="size-4 shrink-0 text-brand" aria-hidden />
-                {area.replace(/, [A-Z]{2}$/, "")}
-              </li>
-            ))}
+            {nearby.map((area) => {
+              const name = area.replace(/, [A-Z]{2}$/, "");
+              const page = areaPageForName(area);
+              const chip =
+                "flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground/85";
+              return (
+                <li key={area}>
+                  {page ? (
+                    <a
+                      href={page.path}
+                      className={`${chip} h-full transition-colors hover:border-brand/50 hover:text-primary`}
+                    >
+                      <MapPin className="size-4 shrink-0 text-brand" aria-hidden />
+                      {name}
+                      <ArrowRight className="ml-auto size-3.5 shrink-0 text-brand" aria-hidden />
+                    </a>
+                  ) : (
+                    <span className={`${chip} h-full`}>
+                      <MapPin className="size-4 shrink-0 text-brand" aria-hidden />
+                      {name}
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-muted-foreground">
-            Not sure whether your home is in our service area? Tell us where your project is when
-            you request an estimate and we'll let you know.
+            Communities with an arrow have their own page with details on remodeling there. Not sure
+            whether your home is in our service area? Tell us where your project is when you request
+            an estimate and we'll let you know.
           </p>
         </div>
       </section>

@@ -2,23 +2,32 @@
 
 ## Keyword map (relevance targets, not volume data)
 
-| Page                             | Primary                       | Supporting (use naturally)                                                      |
-| -------------------------------- | ----------------------------- | ------------------------------------------------------------------------------- |
-| `/`                              | home remodeling Howell MI     | home renovations, remodeling contractor, residential remodeling Howell Michigan |
-| `/services/kitchen-renovations`  | kitchen remodeling Howell MI  | kitchen renovations, kitchen remodeler                                          |
-| `/services/bathroom-renovations` | bathroom remodeling Howell MI | bathroom renovations, bathroom remodeler                                        |
-| `/services/basement-renovations` | basement remodeling Howell MI | basement renovations                                                            |
-| `/services/handyman-services`    | handyman services Howell MI   | home repairs, local handyman, home maintenance                                  |
-| `/our-work`                      | remodeling project gallery    | kitchen, bathroom, basement, home improvement projects                          |
-| `/service-areas`                 | (navigational) areas served   | Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, Dexter                |
+| Page                                | Primary                            | Supporting (use naturally)                                                                                              |
+| ----------------------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`                                 | home remodeling Howell MI          | home renovations, remodeling contractor, residential remodeling Howell Michigan                                         |
+| `/services/kitchen-renovations`     | kitchen remodeling Howell MI       | kitchen renovations, kitchen remodeler                                                                                  |
+| `/services/bathroom-renovations`    | bathroom remodeling Howell MI      | bathroom renovations, bathroom remodeler                                                                                |
+| `/services/basement-renovations`    | basement remodeling Howell MI      | basement renovations                                                                                                    |
+| `/services/handyman-services`       | handyman services Howell MI        | home repairs, local handyman, home maintenance                                                                          |
+| `/our-work`                         | remodeling project gallery         | kitchen, bathroom, basement, home improvement projects                                                                  |
+| `/service-areas`                    | (navigational) areas served        | Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, Dexter, Royal Oak, Madison Heights, Oak Park, Canton, Milford |
+| `/service-areas/royal-oak-mi`       | home remodeling Royal Oak MI       | Royal Oak kitchen / bathroom / basement remodeling, remodeling contractor, handyman                                     |
+| `/service-areas/madison-heights-mi` | home remodeling Madison Heights MI | basement renovation emphasis, kitchen and bathroom remodeling                                                           |
+| `/service-areas/oak-park-mi`        | home remodeling Oak Park MI        | bathroom and shower remodeling emphasis, kitchen, basement, handyman                                                    |
+| `/service-areas/canton-mi`          | home remodeling Canton MI          | kitchen, finished basement and built-in storage emphasis                                                                |
+| `/service-areas/milford-mi`         | home remodeling Milford MI         | kitchen and bathroom updates, repairs / handyman, phased projects                                                       |
 
 "Basement finishing" is deliberately not targeted until the owner confirms that capability.
+
+## Service-area pages
+
+Five city pages (`/service-areas/<city>-mi`) are rendered by one route (`src/routes/service-areas_.$area.tsx`) and one component (`src/components/painting/area-page.tsx`). All copy, FAQs, project picks and nearby links live in `src/config/service-area-pages.json`, which the sitemap script and `npm run check` also read. Rules for that copy: Corridor Customs is based in Howell and has no office in these cities; no projects, customers, reviews, years, licensing, insurance, warranties, pricing or timelines may be claimed for a city; every page keeps its own unique copy. `npm run check` fails (hard) on duplicate or missing metadata, missing or duplicated copy, unknown projects, or those claim words; it only warns (does not fail) on thin copy (<300 words) or heavy phrase overlap between city pages (>20%). Project photos on these pages are generic ("project locations are not listed"). Structured data is a city-scoped `Service` (never a second `LocalBusiness`) plus breadcrumbs. All FAQs (home, service pages, city pages) use the shared `src/components/painting/faq-list.tsx` (Radix accordion with `forceMount` and CSS collapse), so every answer is in the server-rendered HTML while keyboard behavior and accessibility stay the same. No FAQPage structured data is emitted; if added, it must mirror the visible FAQ text. The footer has a "Service Areas" column linking the five city pages and the overview. To add a city: add it to `business.serviceAreas`, add an entry to the JSON file, rebuild.
 
 ## Where things live
 
 - Domain, indexing switch, Search Console token: `src/config/site.config.json` → `seo` (`siteUrl`, `allowIndexing`, `googleSiteVerification`).
 - Per-page titles/descriptions: `src/lib/services-data.ts` (service pages), `src/lib/seo.ts` + `src/config/defaults.ts` (home), `src/routes/service-areas.tsx`, `src/routes/our-work.tsx`.
-- Structured data: `src/lib/seo.ts` (`siteJsonLd`, `serviceJsonLd`, `breadcrumbJsonLd`).
+- Structured data: `src/lib/seo.ts` (`siteJsonLd`, `serviceJsonLd`, `areaServiceJsonLd`, `breadcrumbJsonLd`).
 - Verified Google Business Profile URL → `business.social.google` (it flows into `sameAs` automatically).
 - Privacy / terms pages → create routes, then set `legal.privacyPath` / `legal.termsPath` to show footer links.
 
@@ -30,10 +39,10 @@ Caveat: a robots.txt Disallow stops crawlers from _seeing_ the noindex tag, and 
 ## Go-live steps (after the permanent domain is connected)
 
 1. In `site.config.json` set `seo.siteUrl` (no trailing slash) and `seo.allowIndexing: true`.
-2. `npm run build` — the prebuild script writes an Allow `robots.txt` with a `Sitemap:` line and `public/sitemap.xml` (home, service-areas, 4 services). It refuses to run if indexing is on but `siteUrl` is empty.
+2. `npm run build` — the prebuild script writes an Allow `robots.txt` with a `Sitemap:` line and `public/sitemap.xml` (home, service-areas, our-work, 5 city pages, 4 services). It refuses to run if indexing is on but `siteUrl` is empty.
 3. Deploy to production only (not previews). Confirm: no `noindex` meta, canonical is self-referencing, `/robots.txt` and `/sitemap.xml` load, JSON-LD shows `@id`/`url` on the new domain.
 4. Add the domain to Google Search Console (HTML-tag method: put the token in `seo.googleSiteVerification`, rebuild, verify). Submit `/sitemap.xml`.
-5. URL-inspect `/`, `/service-areas` and the four service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
+5. URL-inspect `/`, `/service-areas`, the five city pages and the four service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
 6. Verify canonicals, watch Pages/Indexing and Performance reports; check the Rich Results Test on one service page.
 7. Connect the lead form first. Only then add analytics (GA4 etc.) with the right account and a privacy policy; nothing is wired today.
 8. Verify real lead conversions end to end.

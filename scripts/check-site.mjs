@@ -9,6 +9,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const cfg = JSON.parse(readFileSync(join(root, "src/config/site.config.json"), "utf8"));
 const problems = [];
 const notes = [];
+const warnings = [];
 
 if (cfg.business.name === "Your Painting Company")
   problems.push("business.name is still the placeholder");
@@ -39,6 +40,107 @@ if (cfg.content.testimonials.length === 0)
     "no testimonials — the reviews section is hidden (correct unless you have real reviews)",
   );
 
+// Service-area landing pages. Hard failures are technical or factual problems
+// (missing/duplicate fields, unknown projects, unverified claims). Content
+// quality is only a WARNING: it needs a human read, not an arbitrary word count.
+{
+  const pages = JSON.parse(
+    readFileSync(join(root, "src/config/service-area-pages.json"), "utf8"),
+  ).pages;
+  const projectIds = new Set(
+    [
+      ...readFileSync(join(root, "src/lib/projects.ts"), "utf8").matchAll(/id: "([A-Z]+-\d+)"/g),
+    ].map((m) => m[1]),
+  );
+  const seen = { slug: new Set(), desc: new Set(), para: new Map() };
+  const shingles = (text) => {
+    const w = text
+      .toLowerCase()
+      .replace(/[^a-z\s]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean);
+    const out = new Set();
+    for (let i = 0; i + 4 <= w.length; i++) out.add(w.slice(i, i + 4).join(" "));
+    return out;
+  };
+  const bodies = [];
+  for (const p of pages) {
+    const where = `service-area-pages.json (${p.slug})`;
+    if (!cfg.business.serviceAreas.includes(`${p.name}, MI`))
+      problems.push(`${where}: "${p.name}, MI" is not in business.serviceAreas`);
+    if (p.slug !== `${p.name.toLowerCase().replace(/\s+/g, "-")}-mi`)
+      problems.push(`${where}: slug does not match the city name`);
+    for (const key of ["metaDescription", "lead", "focusTitle", "checklistTitle"])
+      if (!p[key]?.trim()) problems.push(`${where}: ${key} is empty`);
+    for (const key of ["intro", "focus", "checklist", "faqs", "projects"])
+      if (!Array.isArray(p[key]) || p[key].length === 0)
+        problems.push(`${where}: ${key} is missing`);
+    for (const key of ["kitchen", "bathroom", "basement", "handyman"])
+      if (!p.services?.[key]?.trim()) problems.push(`${where}: services.${key} is empty`);
+    for (const id of p.projects ?? [])
+      if (!projectIds.has(id)) problems.push(`${where}: unknown project id ${id}`);
+    if (new Set(p.projects).size !== (p.projects ?? []).length)
+      problems.push(`${where}: a project is listed twice`);
+    if (seen.slug.has(p.slug)) problems.push(`${where}: duplicate slug`);
+    seen.slug.add(p.slug);
+    if (seen.desc.has(p.metaDescription)) problems.push(`${where}: duplicate metaDescription`);
+    seen.desc.add(p.metaDescription);
+    if (p.metaDescription.length < 110 || p.metaDescription.length > 165)
+      problems.push(`${where}: metaDescription is ${p.metaDescription.length} chars (110-165)`);
+    if (!p.metaDescription.includes(p.name))
+      problems.push(`${where}: metaDescription does not mention ${p.name}`);
+    // The same paragraph / answer may not appear on two pages.
+    for (const para of [...p.intro, ...p.focus.map((f) => f.text), ...p.faqs.map((f) => f.a)]) {
+      const other = seen.para.get(para);
+      if (other && other !== p.slug) problems.push(`${where}: text is identical to ${other}`);
+      seen.para.set(para, p.slug);
+    }
+    // Unverified claims.
+    const text = JSON.stringify([p.intro, p.focus, p.checklist, p.services, p.faqs, p.lead]);
+    for (const bad of [
+      /\byears\b/i,
+      /licensed/i,
+      /insured/i,
+      /warrant/i,
+      /\$\d/,
+      /free estimate/i,
+      /our office/i,
+      /neighborhood/i,
+      /customers? in/i,
+      /reviews?\b/i,
+    ])
+      if (bad.test(text)) problems.push(`${where}: contains an unverified claim (${bad})`);
+    // Soft content-quality signals.
+    const words = text.split(/\s+/).length;
+    if (words < 300)
+      warnings.push(
+        `${where}: ~${words} words of unique copy; read it and confirm it is genuinely useful`,
+      );
+    bodies.push([
+      p.slug,
+      shingles([...p.intro, ...p.focus.map((f) => f.text), ...p.faqs.map((f) => f.a)].join(" ")),
+    ]);
+  }
+  let maxShared = 0;
+  // Near-duplicate detection: share of 4-word phrases two pages have in common.
+  for (let i = 0; i < bodies.length; i++)
+    for (let j = i + 1; j < bodies.length; j++) {
+      const [a, sa] = bodies[i];
+      const [b, sb] = bodies[j];
+      let shared = 0;
+      for (const x of sa) if (sb.has(x)) shared++;
+      const ratio = shared / Math.min(sa.size, sb.size);
+      maxShared = Math.max(maxShared, ratio);
+      if (ratio > 0.2)
+        warnings.push(
+          `service-area pages ${a} and ${b} share ${(ratio * 100).toFixed(0)}% of their phrasing; differentiate them`,
+        );
+    }
+  notes.push(
+    `${pages.length} service-area pages checked (fields, metadata, projects, claims; max phrase overlap between pages ${(maxShared * 100).toFixed(0)}%)`,
+  );
+}
+
 // Strings that must never appear in the site source: leftovers from the
 // painting template, the owner's unpublished street address, and other-client
 // integration hosts.
@@ -68,6 +170,7 @@ for (const file of [...walk(join(root, "src")), ...walk(join(root, "public"))]) 
 }
 
 for (const n of notes) console.log(`  note: ${n}`);
+for (const w of warnings) console.log(`  warn: ${w}`);
 if (problems.length) {
   console.log("");
   for (const p of problems) console.log(`  FIX:  ${p}`);

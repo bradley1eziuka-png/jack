@@ -8,6 +8,7 @@ import {
   BUSINESS_PHONE_TEL,
   COPY,
 } from "@/lib/site-config";
+import { AREA_PAGES } from "@/lib/service-areas";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { Logo } from "./logo";
 
@@ -84,8 +85,8 @@ export function Footer() {
   return (
     <footer className="bg-primary text-white">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
+        <div className="grid gap-12 sm:grid-cols-3 lg:grid-cols-[1.3fr_1fr_1fr_1.1fr]">
+          <div className="sm:col-span-3 lg:col-span-1">
             <Logo onDark className="h-12" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               {COPY.footerBlurb}
@@ -143,6 +144,34 @@ export function Footer() {
               </li>
             </ul>
           </div>
+
+          {AREA_PAGES.length > 0 && (
+            <div>
+              <h2 className="font-display text-sm font-semibold uppercase tracking-[0.18em] text-white/70">
+                Service Areas
+              </h2>
+              <ul className="mt-5 space-y-3">
+                {AREA_PAGES.map((area) => (
+                  <li key={area.slug}>
+                    <a
+                      href={area.path}
+                      className="text-sm text-white/75 transition-colors hover:text-accent"
+                    >
+                      {area.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="/service-areas"
+                    className="text-sm font-semibold text-white/90 transition-colors hover:text-accent"
+                  >
+                    View All Service Areas
+                  </a>
+                </li>
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">

@@ -143,6 +143,16 @@ export function OurWorkPage() {
               <ArrowRight className="size-4" />
             </a>
           </div>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            Corridor Customs is based in Howell, Michigan.{" "}
+            <a
+              href="/service-areas"
+              className="font-semibold text-brand underline underline-offset-4"
+            >
+              See the communities we serve
+            </a>
+            .
+          </p>
         </div>
       </section>
     </>

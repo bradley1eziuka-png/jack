@@ -9,7 +9,7 @@ export const Route = createFileRoute("/service-areas")({
     pageHead({
       title: "Areas We Serve | Corridor Customs Remodeling",
       description:
-        "Corridor Customs is based in Howell, MI, and serves Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, and Dexter. See our remodeling and handyman services.",
+        "Corridor Customs is based in Howell, MI, and serves homeowners in Brighton, Ann Arbor, Royal Oak, Canton, Milford and more. Find your area and request an estimate.",
       path: "/service-areas",
       jsonLd: [
         breadcrumbJsonLd([

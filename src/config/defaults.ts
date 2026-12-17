@@ -31,7 +31,7 @@ export const DEFAULT_CONTENT = {
     },
     {
       q: "What areas does Corridor Customs serve?",
-      a: "We're based in Howell, Michigan, and work with homeowners in the surrounding communities, including Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, and Dexter.",
+      a: "We're based in Howell, Michigan, and work with homeowners in the surrounding communities, including Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, Dexter, Royal Oak, Madison Heights, Oak Park, Canton, and Milford.",
     },
     {
       q: "How do I request a renovation estimate?",

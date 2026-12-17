@@ -1,0 +1,315 @@
+{
+  "_readme": "Content for the dedicated service-area pages (/service-areas/<slug>). Read by src/lib/service-areas.ts (the site), scripts/generate-seo-files.mjs (sitemap) and scripts/check-site.mjs. Rules: Corridor Customs is based in Howell, MI; never imply an office in these cities, and never claim projects, customers, reviews, neighborhood experience, local housing characteristics, years, licensing, insurance, warranties, pricing or timelines for a city. Each page has its own emphasis so the copy is genuinely different. The city must also be listed in site.config.json business.serviceAreas. `projects` are ids from src/lib/projects.ts (finished work first; photos are generic, locations are not listed).",
+  "pages": [
+    {
+      "slug": "royal-oak-mi",
+      "name": "Royal Oak",
+      "metaDescription": "Home remodeling in Royal Oak, MI from Corridor Customs. Kitchen, bathroom and basement renovations plus handyman help. Request an estimate for your project.",
+      "lead": "Kitchen, bathroom and basement renovations for Royal Oak homeowners, with handyman help for smaller jobs. Corridor Customs is based in Howell, Michigan.",
+      "intro": [
+        "A kitchen remodel usually starts with a few plain frustrations: not enough counter space, cabinets that don't hold what you own, poor lighting, or a layout that gets in the way of how you cook. If you're a Royal Oak homeowner weighing a kitchen update, the most useful first step is getting clear on those frustrations, and then on how much of the room you want to change.",
+        "Corridor Customs is a remodeling contractor based in Howell, Michigan, serving homeowners in Royal Oak and other communities in the area. We renovate kitchens, bathrooms and basements, and we take on handyman projects for repairs and smaller improvements. Tell us about your project and we'll talk through your space, your goals and your questions."
+      ],
+      "focusTitle": "Planning a Kitchen Remodel",
+      "focus": [
+        {
+          "title": "Refresh or rework?",
+          "text": "Some kitchens need new cabinets, counters, backsplash tile and lighting. Others need the layout rethought. Deciding which you're after early keeps the project focused and the conversation clear."
+        },
+        {
+          "title": "Storage and counter space",
+          "text": "Drawer storage, cabinet configuration and where the counters fall shape daily use more than almost anything else. Tell us what's hard about the room today and we'll talk through options."
+        },
+        {
+          "title": "Finishes you'll live with",
+          "text": "Cabinet color, counter material, tile and hardware should work together and stand up to everyday use. Once we know what you like, we can talk through combinations that suit the room."
+        }
+      ],
+      "checklistTitle": "Helpful to Have Ready When You Call",
+      "checklist": [
+        "Which room you want to start with, and what bothers you most about it today.",
+        "What has to stay: a window, a doorway, a built-in or a piece of furniture the room is arranged around.",
+        "How you use the space on a typical day, including who cooks and where things get stored.",
+        "Any finishes you already love, such as a cabinet color, floor or tile you'd like to work with."
+      ],
+      "services": {
+        "kitchen": "New cabinets, counters, backsplash tile and lighting, from a refresh to a larger change.",
+        "bathroom": "Tile, showers, vanities and fixtures for a bathroom that feels updated.",
+        "basement": "Turn an unused basement into a room you'll actually use.",
+        "handyman": "Repairs and smaller improvements, on their own or alongside a larger project."
+      },
+      "projects": ["KIT-02", "KIT-01", "KIT-04", "BATH-03", "BSMT-02", "HOME-05"],
+      "faqs": [
+        {
+          "q": "Do you work in Royal Oak even though you're based in Howell?",
+          "a": "Yes. Corridor Customs is based in Howell, Michigan, and works with homeowners in Royal Oak. Share your project and its location when you request an estimate and we'll talk through the details."
+        },
+        {
+          "q": "Can you update a kitchen without changing the layout?",
+          "a": "Often, yes. New cabinets, counters, backsplash, lighting and hardware can change how a kitchen looks and works while the layout stays the same. If you want to change the layout, tell us and we'll talk through what that would involve."
+        },
+        {
+          "q": "Can you renovate a basement that has posts or utilities in the way?",
+          "a": "Basement renovation is one of our main services, and every basement is different. Ceiling height, support posts and utility areas all affect the plan, so describe what you have and what you'd like to use the space for."
+        },
+        {
+          "q": "Do you also handle small repairs around the house?",
+          "a": "Yes. Handyman services cover repairs, maintenance and smaller home improvements, either on their own or alongside a larger remodel."
+        },
+        {
+          "q": "What should I have ready when I request an estimate?",
+          "a": "A short description of the room, what you'd like to change, and your project location in Royal Oak is plenty to start. Photos of the space are helpful if you have them. We'll ask for anything else when we talk."
+        }
+      ],
+      "nearby": ["Madison Heights", "Oak Park"]
+    },
+    {
+      "slug": "madison-heights-mi",
+      "name": "Madison Heights",
+      "metaDescription": "Corridor Customs remodels basements, kitchens and bathrooms for homeowners in Madison Heights, MI. See our work and request an estimate for your project.",
+      "lead": "Basement renovations, kitchen and bathroom updates, and handyman help for Madison Heights homeowners. Corridor Customs is based in Howell, Michigan.",
+      "intro": [
+        "An unfinished basement is often the biggest block of unused space in a house. Finishing it can add a family room, play area, home office or guest space without changing the footprint of the home. If you're a Madison Heights homeowner thinking about that, the useful starting questions are what you want the space to do and what the basement itself allows.",
+        "Basement renovation is one of Corridor Customs' main services, alongside kitchen and bathroom renovations and handyman work. We're based in Howell, Michigan, and work with homeowners in Madison Heights. Describe what you have in mind and we'll talk through the next steps."
+      ],
+      "focusTitle": "Planning a Basement Project",
+      "focus": [
+        {
+          "title": "Decide what the space is for",
+          "text": "A family room, an office, a play area and a guest room all want different things from walls, lighting and flooring. Knowing the main use first makes every later decision easier."
+        },
+        {
+          "title": "Work around what's already there",
+          "text": "Support posts, ceiling height and the furnace, water heater and electrical panel all shape the plan. Utilities need to stay reachable, so we'll talk through how the finished space can work around them."
+        },
+        {
+          "title": "Tell us about moisture up front",
+          "text": "If you know of or suspect a damp basement, say so when you reach out. It affects what makes sense to finish and in what order, and it's far better to talk it through before walls and flooring go in."
+        }
+      ],
+      "checklistTitle": "Helpful to Have Ready When You Call",
+      "checklist": [
+        "What you'd like the basement to be: a family room, office, play area, guest space or a mix.",
+        "Whether it's bare concrete and framing, partly finished or needs something taken out first.",
+        "Where the furnace, water heater, panel and laundry sit, since those areas need to stay reachable.",
+        "Any past moisture, so we can talk about it before choosing finishes."
+      ],
+      "services": {
+        "kitchen": "Refresh a kitchen with new cabinets, counters, tile and lighting, with or without changing the layout.",
+        "bathroom": "Updated showers, tile, vanities and fixtures for a bathroom that's due for a change.",
+        "basement": "Framing, drywall, painting and finishing details that turn an unfinished basement into living space.",
+        "handyman": "Repairs, trim and punch-list work, alone or alongside a bigger renovation."
+      },
+      "projects": ["BSMT-02", "KIT-01", "KIT-04", "BATH-01", "BATH-04", "HOME-03"],
+      "faqs": [
+        {
+          "q": "Do you serve Madison Heights?",
+          "a": "Yes. Corridor Customs is based in Howell, Michigan, and works with homeowners in Madison Heights. Include your project location when you request an estimate."
+        },
+        {
+          "q": "Can you turn an unfinished basement into living space?",
+          "a": "Basement renovation is one of our main services. Tell us how you want to use the space, whether that's a family room, office or guest area, and we'll talk through what the basement allows."
+        },
+        {
+          "q": "What if my basement has had moisture problems?",
+          "a": "Mention it when you contact us. Moisture should be understood before walls, ceilings and flooring go in, and it shapes what's sensible to finish. We'll talk through what you've seen and what to consider."
+        },
+        {
+          "q": "Can I renovate just the kitchen or just one bathroom?",
+          "a": "Yes. Many homeowners start with a single room. Tell us which one and what you'd like to change, and we'll take it from there."
+        },
+        {
+          "q": "What should I have ready when I request an estimate?",
+          "a": "Tell us which space you're thinking about, how you'd like to use it and where in Madison Heights the project is. Photos of the current space are useful if you have them. We'll follow up with any other questions."
+        }
+      ],
+      "nearby": ["Royal Oak", "Oak Park"]
+    },
+    {
+      "slug": "oak-park-mi",
+      "name": "Oak Park",
+      "metaDescription": "Bathroom, kitchen and basement remodeling for Oak Park, MI homeowners from Corridor Customs, plus handyman services. Request an estimate to get started.",
+      "lead": "Bathroom and shower updates, kitchen and basement renovations, and handyman help for Oak Park homeowners. Corridor Customs is based in Howell, Michigan.",
+      "intro": [
+        "Homeowners often start with whichever room is showing its age most, and for many people that's the bathroom. A worn tub surround, a cramped shower or a tired vanity can often be replaced with new tile, fixtures and a better use of the room, without taking on a whole-house project.",
+        "Corridor Customs is a remodeling contractor based in Howell, Michigan, and works with homeowners in Oak Park. We renovate bathrooms, kitchens and basements and take on handyman projects for repairs and smaller improvements. Tell us what you'd like to change and we'll talk it through."
+      ],
+      "focusTitle": "Planning a Bathroom Project",
+      "focus": [
+        {
+          "title": "Shower and tile decisions",
+          "text": "Tile size and layout, glass door or curtain, fixture finish and storage niches all change how a shower looks and feels. We'll talk through your options and what suits the room."
+        },
+        {
+          "title": "Living in the house during the work",
+          "text": "If it's the only bathroom in the home, planning matters. Tell us how many people use it and when you'd like to begin, and we'll talk through how the work could be organized."
+        },
+        {
+          "title": "Pairing a remodel with small fixes",
+          "text": "A bathroom or kitchen update is a good moment to deal with nagging repairs, trim and shelving. We do handyman work too, so those jobs can be discussed together."
+        }
+      ],
+      "checklistTitle": "Helpful to Have Ready When You Call",
+      "checklist": [
+        "How many people use the bathroom and whether it's the only one in the house.",
+        "What you like and dislike about the current shower, tub, vanity and storage.",
+        "The look you're drawn to, whether that's classic white tile, something warmer or a mix of finishes.",
+        "Any repairs or small jobs elsewhere in the house you'd like to discuss at the same time."
+      ],
+      "services": {
+        "kitchen": "Cabinet, counter and backsplash updates to make a kitchen look and work better day to day.",
+        "bathroom": "Tiled showers, new vanities and fixtures, and the finishing details that make a bathroom feel new.",
+        "basement": "Finish a basement with painted walls, ceiling treatment and flooring so it's ready to use.",
+        "handyman": "The repairs and small improvements that pile up, handled on their own or alongside a remodel."
+      },
+      "projects": ["BATH-01", "BATH-03", "BATH-04", "KIT-02", "BSMT-02", "HOME-03"],
+      "faqs": [
+        {
+          "q": "Do you take on projects in Oak Park?",
+          "a": "Yes. Corridor Customs is based in Howell, Michigan, and works with Oak Park homeowners. Add your project location when you request an estimate."
+        },
+        {
+          "q": "Do you tile showers?",
+          "a": "Shower tile is a common bathroom project. Tell us the look you want and how the bathroom is used, and we'll talk through tile, layout and finishing details."
+        },
+        {
+          "q": "What if the bathroom I want to remodel is the only one in the house?",
+          "a": "It's worth planning around. Tell us how the household uses it and when you'd like to start, and we'll talk through how the work could be organized."
+        },
+        {
+          "q": "Can you combine a remodel with small repairs?",
+          "a": "Yes. We offer handyman services alongside our renovation work, so smaller jobs can be included in the same conversation as the larger project."
+        },
+        {
+          "q": "What should I have ready when I request an estimate?",
+          "a": "A short description of the bathroom or room, what you'd like to change and your project location in Oak Park. Photos help. If you have a look in mind, a picture of it is the quickest way to share it."
+        }
+      ],
+      "nearby": ["Royal Oak", "Madison Heights"]
+    },
+    {
+      "slug": "canton-mi",
+      "name": "Canton",
+      "metaDescription": "Corridor Customs provides kitchen, bathroom and basement renovations and handyman services for Canton, MI homeowners. See projects and request an estimate.",
+      "lead": "Kitchen, basement and bathroom renovations, plus built-in storage and handyman help, for Canton homeowners. Corridor Customs is based in Howell, Michigan.",
+      "intro": [
+        "Remodeling is often less about fixing a problem than about making a house work better for the people in it: a kitchen that keeps up with a busy week, a basement that becomes a real living area, or storage that keeps the rest of the house organized. If you're a Canton homeowner planning that kind of project, it helps to start with how your household actually uses the space.",
+        "Corridor Customs is a remodeling contractor based in Howell, Michigan, and works with homeowners in Canton. We focus on kitchen, bathroom and basement renovations and offer handyman services for repairs and smaller projects. Tell us what you want your home to do better and we'll talk through how to get there."
+      ],
+      "focusTitle": "Projects That Help the House Work Better",
+      "focus": [
+        {
+          "title": "Kitchens built for daily traffic",
+          "text": "In a kitchen that sees constant use, the choices that matter are cabinet storage, island and counter layout, and surfaces that stand up to everyday wear."
+        },
+        {
+          "title": "A basement with more than one use",
+          "text": "Many families want a media area, play space or office in the same basement. Deciding where each goes, and how they connect, is the starting point for the rest of the plan."
+        },
+        {
+          "title": "Built-in storage that earns its space",
+          "text": "Closet shelving, pantry storage and built-in cabinetry can make a house feel calmer. We've built closet and pantry shelving and can talk through what would work in your home."
+        }
+      ],
+      "checklistTitle": "Helpful to Have Ready When You Call",
+      "checklist": [
+        "Which part of the house you'd like to improve first, and what isn't working about it now.",
+        "How big the household is and how the room gets used during a normal week.",
+        "For a basement, the activities you want to fit and roughly how you'd like them arranged.",
+        "For storage projects, what needs to be stored and where it currently ends up."
+      ],
+      "services": {
+        "kitchen": "Cabinet, counter and island updates for kitchens that need to keep up with a busy household.",
+        "bathroom": "Tile, showers, vanities and fixtures to update primary and guest bathrooms.",
+        "basement": "Planning and finishing for basements with more than one purpose, from walls and ceilings to flooring and lighting.",
+        "handyman": "Built-in shelving, repairs and smaller improvements that help the whole house work better."
+      },
+      "projects": ["KIT-01", "KIT-03", "BSMT-02", "HOME-04", "HOME-05", "BATH-03"],
+      "faqs": [
+        {
+          "q": "Do you work in Canton?",
+          "a": "Yes. Corridor Customs is based in Howell, Michigan, and works with homeowners in Canton. Let us know your project location when you request an estimate."
+        },
+        {
+          "q": "Can you finish a basement for more than one use?",
+          "a": "Yes, that's a common goal. Tell us what you want the space to hold, such as a media area, play space or office, and we'll talk through how to lay it out and what the basement allows."
+        },
+        {
+          "q": "Do you build closet and pantry shelving?",
+          "a": "Built-in storage is part of our home improvement work. You can see examples of closet and pantry shelving in our project photos, and we can talk through what would suit your space."
+        },
+        {
+          "q": "Which kitchen decisions should I make first?",
+          "a": "Start with how you use the room: how many people cook, where storage runs short and what you'd like the counters to handle. Those answers guide the cabinet and layout choices that follow."
+        },
+        {
+          "q": "What should I have ready when I request an estimate?",
+          "a": "Describe the room or area, what you'd like it to do better and where in Canton the project is. Photos and a rough list of must-haves help us understand the project when we talk."
+        }
+      ],
+      "nearby": ["Plymouth", "Ann Arbor"]
+    },
+    {
+      "slug": "milford-mi",
+      "name": "Milford",
+      "metaDescription": "Remodeling contractor for Milford, MI homeowners. Corridor Customs handles kitchen, bathroom and basement renovations plus handyman work. Request an estimate.",
+      "lead": "Kitchen, bathroom and basement renovations and handyman repairs for Milford homeowners. Corridor Customs is based in Howell, Michigan.",
+      "intro": [
+        "Not every project starts with a full renovation. Many homeowners begin with one room, or with a list of repairs and improvements that has built up, and decide what comes next as they go. If you're a Milford homeowner planning a project in stages, it helps to talk through the whole picture early, even if the work happens in pieces.",
+        "Corridor Customs is a remodeling contractor based in Howell, Michigan, and works with homeowners in Milford. We renovate kitchens, bathrooms and basements and offer handyman services for repairs and smaller improvements, so a first project and a follow-up can be handled by the same team. Whether you have one room in mind or a longer list, tell us about it."
+      ],
+      "focusTitle": "Planning a Project in Stages",
+      "focus": [
+        {
+          "title": "Start with the room that matters most",
+          "text": "You don't have to plan everything at once. Begin with the kitchen, bathroom or basement that matters most, and talk through the next room later. We're glad to discuss how the pieces could fit together."
+        },
+        {
+          "title": "Repairs alongside renovations",
+          "text": "Small jobs tend to pile up. Our handyman services cover repairs, maintenance and smaller improvements, so they can be handled with, or ahead of, a larger project."
+        },
+        {
+          "title": "Finishes that suit your home",
+          "text": "Painted cabinetry, warm wood tones, classic tile and simple hardware can update a kitchen or bathroom while fitting the style of the house. Tell us the look you want to keep or move toward."
+        }
+      ],
+      "checklistTitle": "Helpful to Have Ready When You Call",
+      "checklist": [
+        "The room or repair you want to tackle first, and whether it's connected to a bigger plan.",
+        "The style of the house and what you'd like to preserve, such as trim, flooring or cabinetry.",
+        "A list of any small repairs or improvements you'd like to bundle with the main project.",
+        "Whether you're planning one project now or several over time."
+      ],
+      "services": {
+        "kitchen": "Cabinets, counters and tile that update the room and suit the style of your home.",
+        "bathroom": "Showers, vanities and tile for a bathroom that needs a fresh look.",
+        "basement": "Finish a basement with painted walls, ceiling and flooring to add usable living space.",
+        "handyman": "A practical option for repair lists, built-ins and smaller improvements, including ahead of a larger remodel."
+      },
+      "projects": ["KIT-02", "KIT-04", "BATH-04", "BSMT-02", "HOME-08", "HOME-05"],
+      "faqs": [
+        {
+          "q": "Do you serve Milford?",
+          "a": "Yes. Corridor Customs is based in Howell, Michigan, and works with homeowners in Milford. Add your project location when you request an estimate."
+        },
+        {
+          "q": "Can a renovation match my home's existing style?",
+          "a": "That's usually the goal. Tell us what you like about the house and what you'd like to keep, and we'll talk through materials, finishes and details that suit it."
+        },
+        {
+          "q": "Can I start with one room and plan the rest later?",
+          "a": "Yes. Many projects begin with a single kitchen, bathroom or basement. If you have a bigger plan in mind, share it and we'll talk about how the pieces could fit together."
+        },
+        {
+          "q": "Do you do repairs as well as remodeling?",
+          "a": "Yes. Handyman services cover repairs, maintenance and smaller home improvements, on their own or alongside a renovation."
+        },
+        {
+          "q": "What should I have ready when I request an estimate?",
+          "a": "A short description of the project, what you'd like to keep and what you'd like to change, and where in Milford the work would be. Photos of the space are helpful if you have them."
+        }
+      ],
+      "nearby": ["South Lyon", "Brighton", "Holly"]
+    }
+  ]
+}
