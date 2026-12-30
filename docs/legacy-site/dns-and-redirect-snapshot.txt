@@ -1,0 +1,29 @@
+Captured 2026-12-29 (read-only queries; nothing was changed).
+
+DNS (dig):
+  NS   oswald.ns.cloudflare.com. / margot.ns.cloudflare.com.
+  A    35.199.58.156
+  AAAA (none)
+  MX   1 aspmx.l.google.com.
+  TXT  "google-site-verification=KVrjI68vJPH4fcNqPb0qjmjes7cS6BRbc1rpZkX6Lts"
+  www  -> answers with apex + 35.199.58.156 (CNAME to apex)
+  _dmarc TXT: none found. SPF: no v=spf1 TXT at apex. DKIM: none found at common selectors (default, google, selector1/2, k1, mail).
+WHOIS (whois): Registrar: Cloudflare, Inc.; Name Servers: MARGOT/OSWALD.NS.CLOUDFLARE.COM; Creation Date 2026-10-29; Expiry 2027-10-29.
+  NOTE: public WHOIS did not show Namecheap as of this capture.
+
+Legacy server: nginx, HTTP/2, HSTS (max-age=31536000; includeSubDomains), built with Astro v5.18.2, hosted by a Topline Pro landing-page builder.
+
+Redirect behaviour of the legacy site:
+  http://corridorcustomsllc.com/                      308 -> https://corridorcustomsllc.com/
+  http://www.corridorcustomsllc.com/                  301 -> http://corridorcustomsllc.com/   (then 308 -> https; two hops)
+  https://www.corridorcustomsllc.com/                 301 -> https://corridorcustomsllc.com/
+  https://corridorcustomsllc.com/services/basement-finishing    404 (no trailing-slash redirect)
+  https://corridorcustomsllc.com/services/basement-finishing/   200
+  ...basement-finishing/?utm_source=x                 200 (query ignored)
+  /Services/Basement-Finishing/                       404 (case sensitive)
+  /index.html                                         200 (duplicate of /, canonical points to /)
+  /reviews                                            301 -> /reviews/
+  /contact/                                           301 -> /#contact
+  /sitemap                                            301 -> /sitemap.xml
+  /privacy-policy/, /terms/, /about/, /services/, /galleries/, /blog/ ...  404
+  /favicon.ico                                        404
