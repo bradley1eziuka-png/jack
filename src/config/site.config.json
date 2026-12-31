@@ -75,8 +75,8 @@
     "googleSiteVerification": ""
   },
   "form": {
-    "provider": "demo",
-    "formspreeId": "",
+    "provider": "formspree",
+    "formspreeId": "xvkryand",
     "webhookUrl": "",
     "showDemoNotice": false
   },

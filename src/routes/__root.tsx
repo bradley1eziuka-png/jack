@@ -8,7 +8,9 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+
+import { captureAttribution } from "../lib/form-submit";
 
 import appCss from "../styles.css?url";
 import { BUSINESS_NAME } from "../lib/site-config";
@@ -130,6 +132,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => captureAttribution(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

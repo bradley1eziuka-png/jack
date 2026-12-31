@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { CheckCircle2, Info, Phone } from "lucide-react";
 
 import { FORM_IS_DEMO, submitEstimate } from "@/lib/form-submit";
@@ -30,6 +30,8 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     "idle",
   );
   const [honeypot, setHoneypot] = useState("");
+  // Blocks a second request in the gap before React disables the button.
+  const inFlight = useRef(false);
 
   function update<K extends keyof Values>(key: K, value: string) {
     setValues((v) => ({ ...v, [key]: value }));
@@ -50,9 +52,16 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (inFlight.current) return;
     if (!validate()) return;
+    inFlight.current = true;
     setStatus("submitting");
-    const result = await submitEstimate(values, honeypot);
+    let result: Awaited<ReturnType<typeof submitEstimate>>;
+    try {
+      result = await submitEstimate(values, honeypot);
+    } finally {
+      inFlight.current = false;
+    }
     if (result.status === "success") {
       setStatus("success");
       setValues(EMPTY);

@@ -1,7 +1,7 @@
 # Launch notes
 
 1. Public phone number (248) 765-6740 and hours Monday to Friday 8 AM to 5 PM are owner-confirmed (2026-12-30). Confirm the public email, and decide what happens to the legacy site's phone number, (248) 985-8381.
-2. Connect the estimate form (Formspree ID or GoHighLevel inbound-webhook URL) in `src/config/site.config.json` → `form`. Test with a real Corridor Customs inbox.
+2. **Estimate form is connected to Formspree** (`form.provider: formspree`, endpoint `https://formspree.io/f/xvkryand`; the ID is a public endpoint, not a secret). One live test submission was accepted by Formspree (HTTP 200, `{"ok":true}`) on 2026-12-30, so **acceptance is verified**. **Email notification delivery is NOT yet verified**: confirm in the Formspree dashboard that the test submission is listed, that the notification email reaches the Corridor Customs inbox (check spam), and which recipient addresses are set on the form. GoHighLevel is not configured; the `ghl-webhook` provider still exists but is unused. Remove the synthetic "Arclo Integration Test" submission from the Formspree inbox, or ignore it.
 3. Add a privacy policy / terms page if SMS or marketing follow-up is planned; the form only says "you agree to be contacted about your project".
 4. Buy/connect domain; set `seo.siteUrl` and `seo.allowIndexing: true`; rebuild; submit sitemap. Regenerate `public/brand/og-image.jpg` is already branded; og:image becomes absolute once siteUrl is set.
 5. The business street address is intentionally NOT in the site or structured data. Add to `business.address.street` only if the owner confirms it's public.
