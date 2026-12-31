@@ -5,7 +5,7 @@ Residential remodeling site for Corridor Customs LLC (Howell, MI). TanStack Star
 ```bash
 npm ci             # install exactly what package-lock.json pins
 npm run dev        # local dev server (works with the patched TanStack versions)
-npm run build      # production build (prebuild writes robots.txt / sitemap)
+npm run build      # production build (robots.txt / sitemap.xml are served per request, not built)
 npm run typecheck && npm run lint
 npm run check      # pre-launch checklist
 ```
@@ -26,7 +26,7 @@ All business facts live in `src/config/site.config.json`; default copy in `src/c
 
 - **Estimate form → Formspree.** Connected (`form.provider: formspree`, `formspreeId` in site.config.json). Success is shown only after Formspree answers 2xx with `ok:true`; any failure shows the honest error with the phone number and keeps the visitor's entries. Notification-email delivery still needs confirming in the Formspree dashboard (see LAUNCH-NOTES.md). Switching `provider` back to `demo` makes the form report "not connected" and never success.
 - **Legacy redirects.** Old corridorcustomsllc.com URLs are mapped in `src/config/legacy-redirects.json` and applied server-side in `src/server.ts` (301s, plus real 404s for retired pages). Test with `node scripts/test-redirects.mjs <base URL>`. See docs/SEO-MIGRATION.md section 5.
-- **Domain / indexing.** The site is `noindex` and robots.txt is Disallow-all. When the domain is ready set `seo.siteUrl` (no trailing slash) and `seo.allowIndexing: true`, then rebuild. This enables canonical/og:url, sitemap.xml, and removes noindex.
+- **Domain / indexing.** `seo.siteUrl` is `https://corridorcustomsllc.com` and `seo.allowIndexing` is true, but only requests for that exact host are indexable; every other host (Vercel URLs, previews, localhost) gets noindex via `X-Robots-Tag` and a robots meta tag (`src/lib/indexing.ts`, `src/server.ts`). `robots.txt` and `sitemap.xml` are generated per request. Tests: `node scripts/test-indexing.mjs`, `node scripts/audit-seo.mjs`.
 - The phone number (248) 765-6740 and hours (Mon to Fri, 8 AM to 5 PM) are owner-confirmed. They live only in `site.config.json`.
 
 ## Photos and portfolio

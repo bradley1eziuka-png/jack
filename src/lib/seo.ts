@@ -129,7 +129,6 @@ export function siteJsonLd() {
       ...(SITE_URL && { url: SITE_URL }),
       image: absolute(OG_IMAGE),
       logo: absolute("/brand/icon-512.png"),
-      founder: { "@type": "Person", name: "Jack Corridor" },
       ...(a.city || a.state
         ? {
             address: {

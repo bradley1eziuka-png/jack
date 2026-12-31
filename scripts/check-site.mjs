@@ -1,7 +1,7 @@
 // `npm run check` — pre-send checklist for a client site.
 // Flags placeholders still in site.config.json and any text that looks like
 // another business's details leaked into the source.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -21,14 +21,32 @@ if (cfg.form.provider === "formspree" && !cfg.form.formspreeId)
   problems.push("form.provider is formspree but formspreeId is empty");
 if (cfg.form.provider === "ghl-webhook" && !cfg.form.webhookUrl)
   problems.push("form.provider is ghl-webhook but webhookUrl is empty");
-if (!cfg.seo.siteUrl)
-  notes.push(
-    "seo.siteUrl is empty — canonical URLs, og:url, and sitemap are skipped until the domain is known",
-  );
-if (cfg.seo.allowIndexing)
-  notes.push("seo.allowIndexing is TRUE — the site is open to search engines");
-else
-  notes.push("seo.allowIndexing is false — noindex meta + Disallow-all robots.txt (staging-safe)");
+// Production domain + host-aware indexing (src/lib/indexing.ts, src/server.ts).
+{
+  const url = cfg.seo.siteUrl;
+  if (cfg.seo.allowIndexing && !url)
+    problems.push("seo.allowIndexing is true but seo.siteUrl is empty");
+  if (url) {
+    if (!/^https:\/\/[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(url))
+      problems.push(
+        `seo.siteUrl must be an https origin with no path or trailing slash (got "${url}")`,
+      );
+    if (/^https:\/\/www\./.test(url))
+      problems.push("seo.siteUrl must be the non-www (apex) domain");
+    if (/vercel\.app|localhost|example\.|\.test$|\.invalid$/.test(url))
+      problems.push(`seo.siteUrl looks like a placeholder or preview domain: ${url}`);
+  }
+  for (const f of ["public/robots.txt", "public/sitemap.xml"])
+    if (existsSync(join(root, f)))
+      problems.push(
+        `${f} exists and would shadow the host-aware response served by src/server.ts — delete it`,
+      );
+  if (cfg.seo.allowIndexing)
+    notes.push(
+      `indexing: production host ${new URL(url).hostname} only; every other host is noindex (src/lib/indexing.ts)`,
+    );
+  else notes.push("seo.allowIndexing is false — every host is noindex (staging-safe)");
+}
 if (cfg.business.address.street)
   problems.push("business.address.street is set — the street address must not be published");
 if (!cfg.business.address.city)
@@ -39,6 +57,12 @@ if (cfg.content.testimonials.length === 0)
   notes.push(
     "no testimonials — the reviews section is hidden (correct unless you have real reviews)",
   );
+
+if (
+  cfg.legal.privacyPath &&
+  !existsSync(join(root, "src/routes", cfg.legal.privacyPath.slice(1) + ".tsx"))
+)
+  problems.push(`legal.privacyPath ${cfg.legal.privacyPath} has no route file`);
 
 // Legacy URL migration (src/config/legacy-redirects.json): every destination must be a
 // real route, every #anchor must exist in the source, and there must be no chains or loops.

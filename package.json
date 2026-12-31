@@ -10,7 +10,6 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "prebuild": "node scripts/generate-seo-files.mjs",
     "check": "node scripts/check-site.mjs",
     "typecheck": "tsc --noEmit"
   },

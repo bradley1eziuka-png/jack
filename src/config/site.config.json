@@ -66,12 +66,12 @@
     "testimonials": []
   },
   "seo": {
-    "siteUrl": "",
+    "siteUrl": "https://corridorcustomsllc.com",
     "title": "",
     "description": "",
     "ogImage": "/brand/og-image.jpg",
     "locale": "en_US",
-    "allowIndexing": false,
+    "allowIndexing": true,
     "googleSiteVerification": ""
   },
   "form": {
@@ -81,7 +81,7 @@
     "showDemoNotice": false
   },
   "legal": {
-    "privacyPath": "",
+    "privacyPath": "/privacy-policy",
     "termsPath": ""
   }
 }

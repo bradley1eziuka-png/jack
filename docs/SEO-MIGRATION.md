@@ -13,6 +13,8 @@ Audit date: 2026-12-29. Audit and planning only. **Nothing was changed**: no DNS
 
 **Update 2026-12-30 (legacy redirects implemented locally; not deployed).** The permanent redirect mapping in section 5 is now implemented in code (`src/config/legacy-redirects.json`, `src/lib/legacy-redirects.ts`, hooked into `src/server.ts`) and verified locally. Nothing is committed or deployed, and DNS, the production domain and indexing are unchanged. Removed legacy pages return a genuine 404. See "Implemented redirect mapping" in section 5, including what still needs testing on a real Vercel deployment.
 
+**Update 2026-12-30 (final production SEO configuration; not deployed).** The production domain `https://corridorcustomsllc.com` is configured in code with **host-aware indexing protection**, per-request `robots.txt` and `sitemap.xml`, a fixed 404 page, and a privacy policy. Nothing is committed or deployed; DNS, the Vercel domain and the Formspree endpoint are untouched. See "Final production configuration" at the start of section 6.
+
 How to read this document:
 
 - **VERIFIED** = observed directly (HTTP requests, DNS queries, WHOIS, the repository, or local builds).
@@ -65,22 +67,23 @@ Full titles, descriptions, heading outlines, links and text are in `docs/legacy-
 
 ## 2. New site routes (VERIFIED from the repository and a local build)
 
-| Route                                                                                         | Notes                                                                                                       |
-| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `/`                                                                                           | Home Remodeling in Howell, MI                                                                               |
-| `/services/kitchen-renovations`                                                               |                                                                                                             |
-| `/services/bathroom-renovations`                                                              |                                                                                                             |
-| `/services/basement-renovations`                                                              | The page deliberately does not target "basement finishing" until the owner confirms it (see `SEO-NOTES.md`) |
-| `/services/custom-carpentry`                                                                  | New 2026-12-30. Built-ins, shelving, benches, cabinetry. No legacy source page                              |
-| `/services/tile-installation`                                                                 | New 2026-12-30. Direct replacement for the legacy tile page                                                 |
-| `/services/handyman-services`                                                                 |                                                                                                             |
-| `/service-areas`                                                                              | Overview                                                                                                    |
-| `/service-areas/royal-oak-mi`, `madison-heights-mi`, `oak-park-mi`, `canton-mi`, `milford-mi` |                                                                                                             |
-| `/our-work`                                                                                   | Portfolio with category filters (filters are not separate URLs)                                             |
-| `/sitemap.xml`                                                                                | Only generated when indexing is enabled (14 URLs when generated)                                            |
-| `/robots.txt`                                                                                 | Currently Disallow-all                                                                                      |
+| Route                                                                                         | Notes                                                                                                                                       |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                                                                           | Home Remodeling in Howell, MI                                                                                                               |
+| `/services/kitchen-renovations`                                                               |                                                                                                                                             |
+| `/services/bathroom-renovations`                                                              |                                                                                                                                             |
+| `/services/basement-renovations`                                                              | The page deliberately does not target "basement finishing" until the owner confirms it (see `SEO-NOTES.md`)                                 |
+| `/services/custom-carpentry`                                                                  | New 2026-12-30. Built-ins, shelving, benches, cabinetry. No legacy source page                                                              |
+| `/services/tile-installation`                                                                 | New 2026-12-30. Direct replacement for the legacy tile page                                                                                 |
+| `/services/handyman-services`                                                                 |                                                                                                                                             |
+| `/service-areas`                                                                              | Overview                                                                                                                                    |
+| `/service-areas/royal-oak-mi`, `madison-heights-mi`, `oak-park-mi`, `canton-mi`, `milford-mi` |                                                                                                                                             |
+| `/our-work`                                                                                   | Portfolio with category filters (filters are not separate URLs)                                                                             |
+| `/privacy-policy`                                                                             | New 2026-12-30. Indexable, self-canonical, linked from the footer and estimate form, intentionally not in the sitemap.                      |
+| `/sitemap.xml`                                                                                | Generated per request; 200 `application/xml` with 14 URLs on the production host, 404 on any other host.                                    |
+| `/robots.txt`                                                                                 | Generated per request: `Allow: /` + Sitemap line on the production host; `Allow: /` only elsewhere (noindex is applied by header and meta). |
 
-Everything else returns a real 404. There is **no** privacy, terms, reviews, about or contact page (the estimate form is the contact section of `/`).
+Everything else returns a real 404. There is **no** terms, reviews, about or contact page (the estimate form is the contact section of `/`); the privacy policy exists as of 2026-12-30.
 
 ## 3. Old vs new: service and content comparison
 
@@ -273,13 +276,54 @@ If the owner confirms a service is still offered, a dedicated page can be create
 
 ## 6. Production SEO readiness assessment
 
+### Final production configuration (implemented 2026-12-30)
+
+**Config.** `seo.siteUrl` = `https://corridorcustomsllc.com` (https, apex, no trailing slash), `seo.allowIndexing` = `true`, `legal.privacyPath` = `/privacy-policy`. Business information is unchanged. `npm run check` now fails on a non-https, `www`, Vercel, localhost or placeholder `siteUrl`.
+
+**Host-aware indexing (`src/lib/indexing.ts`, applied in `src/server.ts`).** A request is indexable only if **all** hold: indexing is configured; every hostname the request carries (the parsed URL, `Host` and `X-Forwarded-Host`) equals `corridorcustomsllc.com` after lower-casing and stripping a port or one trailing dot; and the runtime is not a Vercel preview or development deployment (`VERCEL_ENV`). `NODE_ENV` is not used. Any other request is non-production:
+
+|                     | Production host                                                                                                                             | Any other host                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `X-Robots-Tag`      | none                                                                                                                                        | `noindex, nofollow`                                                                     |
+| robots meta         | none                                                                                                                                        | `noindex, nofollow`, injected as the first `<head>` tag (existing robots meta replaced) |
+| canonical, `og:url` | self-referencing, absolute                                                                                                                  | removed (a noindex page must not point at another URL)                                  |
+| `/robots.txt`       | Generated per request: `Allow: /` + Sitemap line on the production host; `Allow: /` only elsewhere (noindex is applied by header and meta). |
+| `/privacy-policy`   | New 2026-12-30. Indexable, self-canonical, linked from the footer and estimate form, intentionally not in the sitemap.                      |
+| `/sitemap.xml`      | Generated per request; 200 `application/xml` with 14 URLs on the production host, 404 on any other host.                                    |
+
+`www.corridorcustomsllc.com` gets a **single** 301 to the apex that also carries any legacy or trailing-slash redirect (no chains); a POST gets a 308. The same redirect should also be set in Vercel's domain settings. `robots.txt` and `sitemap.xml` are generated per request from the same data as the site (`src/lib/seo-files.ts`); the old build-time generator and `public/robots.txt` were removed, and `npm run check` fails if either static file reappears (it would shadow the host-aware response). The sitemap has **no `lastmod`**: there is no reliable per-page date and none is fabricated. Static assets (images, JS, CSS) are served by Vercel directly and do not receive `X-Robots-Tag`; they are not pages.
+
+**404 page.** Genuine HTTP 404, title "Page Not Found | Corridor Customs", unique description, `noindex` meta and header, no canonical, no `og:url`, no business structured data, never in the sitemap. It offers links to Home, the six services, Our Work, Areas We Serve, the estimate form and the phone number.
+
+**Privacy policy.** `/privacy-policy`, indexable, self-canonical, not in the sitemap. Linked from the footer and from the estimate form disclosure (one line; the hero still fits one viewport). Written from the actual implementation; items for the owner are in `docs/PRIVACY-REVIEW.md`.
+
+**Structured data audit.** Verified on all 14 pages: one `HomeAndConstructionBusiness` (`@id` `https://corridorcustomsllc.com/#business`) with name Corridor Customs, legalName Corridor Customs LLC, telephone (248) 765-6740, Monday to Friday 08:00 to 17:00, Howell MI, no street address; `WebSite`; `Service` with the business as provider and an absolute production URL on service and city pages; `BreadcrumbList` with absolute URLs on every page except home. No ratings, reviews, price range, geo, licence, warranty or insurance claims. **One change:** a `founder` property (`Person` "Jack Corridor") was removed from the business entity. It came from the original scaffold and is not in any verified source (the owner is known only as "Jack"). Restore it only if the owner confirms the exact name to publish.
+
+#### Results (locally verified, 2026-12-30)
+
+Tested against the normal build (`vite preview`) and against the Vercel-preset function output behind a harness that emulates Vercel's static-first routing and sends chosen `Host` headers. (`vite preview` rejects unknown `Host` headers, so production-host behavior is exercised through the function harness.)
+
+| Check                                                                                                                                                                                                                                                                                                                                                                                                                               | Result                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `scripts/test-indexing.mjs`: 15 host variants (production, upper case, `:443`, trailing dot, `X-Forwarded-Host` match; look-alikes `…evil.example`, `evil…`, `sub.…`; `*.vercel.app`; a preview URL; localhost; 127.0.0.1; mismatched and malformed `X-Forwarded-Host`), each checked for header, meta, canonical, `og:url`, `robots.txt`, `sitemap.xml` and the 404 page; plus `www` redirects and no loops on the production host | **153/153**                                  |
+| Same, started with `VERCEL_ENV=preview` and `--all-noindex` (the production hostname on a preview deployment must stay noindex)                                                                                                                                                                                                                                                                                                     | **148/148**                                  |
+| `scripts/audit-seo.mjs` as the production host: sitemap, then every page: 200, self canonical, unique title and description, one H1, Open Graph and Twitter tags, JSON-LD facts, no placeholder or Vercel URLs, internal links direct and 200, privacy links                                                                                                                                                                        | **203/203**, also via a Host-rewriting proxy |
+| Legacy redirect suite (`scripts/test-redirects.mjs`) on a non-production host and on the production host (through the proxy)                                                                                                                                                                                                                                                                                                        | **60/60** each                               |
+| Mocked Formspree regression (success, 422, 500, `ok:false`, network error, retry, duplicate submit, honeypot, validation, payload), Chromium and WebKit, desktop and mobile                                                                                                                                                                                                                                                         | **76/76**                                    |
+| Browser: hero fits at 1440×900, 1366×768 and 1920×1080 in both engines; privacy page and 404 (status, title, h1, links, no overflow), axe 0 violations, no console errors, four viewport/engine combinations                                                                                                                                                                                                                        | **86/86**                                    |
+| Internal link crawl (15 pages including the privacy page)                                                                                                                                                                                                                                                                                                                                                                           | all 200, no redirecting internal link        |
+
+**Needs testing on the real deployment and domain** (not verifiable locally): that Vercel forwards the production `Host` and `X-Forwarded-Host` as the code expects and sets `VERCEL_ENV=production` on production deployments; the `*.vercel.app` aliases returning `X-Robots-Tag: noindex` after the config goes live (they would become indexable under the old config-only guard); `www` → apex and HTTP → HTTPS at the platform; the sitemap and robots.txt on the real domain; Search Console; Google's treatment. Commands: `node scripts/audit-seo.mjs https://corridorcustomsllc.com`, `node scripts/test-redirects.mjs https://corridorcustomsllc.com`, `node scripts/test-indexing.mjs https://<deployment>.vercel.app --own-host-only`.
+
+### Original assessment (2026-12-29)
+
 Findings come from the repository and a local simulation: a scratch copy built with a placeholder domain and indexing on. The real configuration was **not** touched.
 
 **What changes at launch (exactly):**
 
 1. `src/config/site.config.json` → `seo.siteUrl` = `https://corridorcustomsllc.com` (apex, no trailing slash, matching the legacy canonical host) and `seo.allowIndexing` = `true`. **APPROVAL.**
 2. `googleSiteVerification`: leave empty if the existing DNS TXT verification is kept. The legacy pages carry no meta tag, so the DNS TXT record is the only verification method evident in the data.
-3. Rebuild. The build then writes `public/sitemap.xml` (14 URLs) and an Allow robots.txt that points to it.
+3. Rebuild. _(Superseded: `robots.txt` and `sitemap.xml` are now generated per request, not at build time.)_
 
 **VERIFIED in the simulation:**
 
@@ -293,8 +337,8 @@ Findings come from the repository and a local simulation: a scratch copy built w
 
 **Issues and risks (VERIFIED unless marked):**
 
-- **Staging protection is a config flag, not host-aware (VERIFIED in `src/lib/seo.ts`).** Once `allowIndexing` is true in the repository, every Vercel preview deployment and the production `*.vercel.app` alias would be built indexable. Canonicals to the production domain reduce the harm but do not prevent it. ASSUMPTION: Vercel adds `X-Robots-Tag: noindex` to preview deployments by default; confirm with `curl -I` on a preview before relying on it. Recommended fix (needs approval): make noindex depend on the deployment environment (for example, production only), or add an `X-Robots-Tag` header for non-production hosts.
-- **Trailing-slash 307** (section 5).
+- **RESOLVED 2026-12-30 (host-aware guard, above). Staging protection was a config flag, not host-aware (VERIFIED in `src/lib/seo.ts`).** Once `allowIndexing` is true in the repository, every Vercel preview deployment and the production `*.vercel.app` alias would be built indexable. Canonicals to the production domain reduce the harm but do not prevent it. ASSUMPTION: Vercel adds `X-Robots-Tag: noindex` to preview deployments by default; confirm with `curl -I` on a preview before relying on it. Recommended fix (needs approval): make noindex depend on the deployment environment (for example, production only), or add an `X-Robots-Tag` header for non-production hosts.
+- **RESOLVED (section 5): trailing-slash 307 is now a permanent 301.**
 - The business entity has no `sameAs` (no verified social URLs) and uses the phone format `(248) 765-6740` rather than E.164. The legacy entity used `+12489858381`. This is cosmetic; leave it unless the number changes.
 - No `FAQPage` markup (intentional; the visible FAQ text matches no schema).
 - No analytics or GTM on the new site (the legacy GTM container will stop firing).
@@ -317,7 +361,7 @@ Findings come from the repository and a local simulation: a scratch copy built w
 3. **NAP alignment.** Howell is the primary location. Align the Google Business Profile (name, service area, phone, hours) with the website.
 4. **Service decisions** for Custom Home Building, Commercial Construction (and its gallery), the truncated "Gener" page, Remodeling Services and Basement Finishing, which decide rows 5, 7 and 11 to 15 of the redirect table (the Tile Installation question is resolved).
 5. **DNS control.** Confirm the registrar and where DNS lives (Cloudflare vs Namecheap).
-6. **Approve the production config change** and a **host-aware indexing guard** for previews.
+6. **Production config and the host-aware indexing guard are implemented in code (not deployed).** Pushing to `main` deploys them; the `*.vercel.app` URLs stay noindex by design. Approval and the real-deployment checks in section 6 remain.
 7. **Redirects are implemented locally but not deployed or approved.** Test on a Vercel preview (`node scripts/test-redirects.mjs <preview URL>`) and get approval before launch. The 404 dispositions for the five pending legacy pages need owner confirmation.
 
 **Should be decided (not blocking):** "insured / locally owned / free estimate" claims, service-area additions (8 missing communities), Facebook and Google profile URLs for `sameAs`, privacy and terms pages (needed if SMS follow-up is planned), analytics (GTM or other), a real reviews presence, whether to make the trailing-slash redirect permanent.

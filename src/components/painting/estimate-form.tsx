@@ -305,6 +305,17 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
           <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
             <Phone className="size-3.5 text-brand" />
             By submitting, you agree to be contacted about your project.
+            {siteConfig.legal.privacyPath && (
+              <>
+                {" "}
+                <a
+                  href={siteConfig.legal.privacyPath}
+                  className="underline underline-offset-2 hover:text-primary"
+                >
+                  Privacy Policy
+                </a>
+              </>
+            )}
           </p>
           {FORM_IS_DEMO && siteConfig.form.showDemoNotice && (
             <p className="text-center text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground/70">

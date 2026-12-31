@@ -33,21 +33,25 @@ Five city pages (`/service-areas/<city>-mi`) are rendered by one route (`src/rou
 - Verified Google Business Profile URL → `business.social.google` (it flows into `sameAs` automatically).
 - Privacy / terms pages → create routes, then set `legal.privacyPath` / `legal.termsPath` to show footer links.
 
-## Indexing policy (staging)
+## Indexing policy
 
-`allowIndexing: false` ⇒ `<meta name="robots" content="noindex, nofollow">` on every page **and** a Disallow-all `robots.txt`, no sitemap, no canonicals.
-Caveat: a robots.txt Disallow stops crawlers from _seeing_ the noindex tag, and does not remove URLs that are already indexed. Because this site has never been public, Disallow-all is a safe default. If a staging URL is ever shared widely, protect it with access control (e.g. Vercel Deployment Protection / password) instead of relying on robots.txt. Vercel also marks non-production preview deployments noindex automatically.
+Indexing is decided **per request by hostname** (`src/lib/indexing.ts`, applied in `src/server.ts`), not by a build flag alone.
+
+- **Indexable:** only `https://corridorcustomsllc.com` (the host in `seo.siteUrl`), when `seo.allowIndexing` is true and the runtime is not a Vercel preview/development deployment (`VERCEL_ENV`). Pages have a self-referencing canonical and no robots meta; `/robots.txt` is `Allow: /` plus the Sitemap line; `/sitemap.xml` lists the 14 core pages.
+- **Everything else** (`*.vercel.app`, preview URLs, localhost, `www`, look-alike hosts, mismatched `X-Forwarded-Host`): `X-Robots-Tag: noindex, nofollow`, a `<meta name="robots" content="noindex, nofollow">` injected as the first head tag, canonical and `og:url` removed, `sitemap.xml` returns 404. `robots.txt` there is **Allow: /** on purpose: a Disallow would stop crawlers from seeing the noindex directive.
+- `www.corridorcustomsllc.com` gets a single 301 to the apex (also set the redirect in the Vercel domain settings).
+- 404 pages are always noindex, have no canonical, and are never in the sitemap. `/privacy-policy` is indexable but intentionally not in the sitemap.
+- No `lastmod` is emitted (no reliable per-page dates).
 
 ## Go-live steps (after the permanent domain is connected)
 
-1. In `site.config.json` set `seo.siteUrl` (no trailing slash) and `seo.allowIndexing: true`.
-2. `npm run build` — the prebuild script writes an Allow `robots.txt` with a `Sitemap:` line and `public/sitemap.xml` (home, service-areas, our-work, 5 city pages, 4 services). It refuses to run if indexing is on but `siteUrl` is empty.
-3. Deploy to production only (not previews). Confirm: no `noindex` meta, canonical is self-referencing, `/robots.txt` and `/sitemap.xml` load, JSON-LD shows `@id`/`url` on the new domain.
-4. Add the domain to Google Search Console (HTML-tag method: put the token in `seo.googleSiteVerification`, rebuild, verify). Submit `/sitemap.xml`.
-5. URL-inspect `/`, `/service-areas`, the five city pages and the six service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
-6. Verify canonicals, watch Pages/Indexing and Performance reports; check the Rich Results Test on one service page.
-7. Connect the lead form first. Only then add analytics (GA4 etc.) with the right account and a privacy policy; nothing is wired today.
-8. Verify real lead conversions end to end.
+1. Attach `corridorcustomsllc.com` to the Vercel project, point DNS, and set `www` → apex in Vercel domain settings. (Config is already set: `seo.siteUrl`, `seo.allowIndexing`.)
+2. Deploy to production. Confirm on the real domain: `node scripts/audit-seo.mjs https://corridorcustomsllc.com` and `node scripts/test-redirects.mjs https://corridorcustomsllc.com`; confirm the `*.vercel.app` URL still returns `X-Robots-Tag: noindex`.
+3. Add the domain to Google Search Console (the legacy DNS TXT verification may already cover it; otherwise HTML tag via `seo.googleSiteVerification`). Submit `/sitemap.xml`.
+4. URL-inspect `/`, `/service-areas`, the five city pages and the six service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
+5. Verify canonicals, watch Pages/Indexing and Performance reports; check the Rich Results Test on one service page.
+6. Only add analytics (GA4 etc.) with the right account, and update the privacy policy (`docs/PRIVACY-REVIEW.md`) first.
+7. Verify real lead conversions end to end (including that the Formspree notification reaches the owner).
 
 ## Google Business Profile readiness
 

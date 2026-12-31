@@ -129,8 +129,9 @@ export const siteConfigSchema = z.object({
       description: optionalText,
       ogImage: optionalText,
       locale: z.string().default("en_US"),
-      // Keep false until the production domain is connected and the site is approved.
-      // false => <meta name="robots" content="noindex, nofollow"> and a Disallow-all robots.txt.
+      // Master switch. false => every host is served with noindex (robots meta + X-Robots-Tag).
+      // true => ONLY the host in siteUrl is indexable; previews, *.vercel.app, localhost and any
+      // other host stay noindex (decided per request in src/server.ts, see src/lib/indexing.ts).
       allowIndexing: z.boolean().default(false),
       // Google Search Console "HTML tag" verification token (content value only). Empty = no tag.
       googleSiteVerification: optionalText,

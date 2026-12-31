@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OurWorkRouteImport } from './routes/our-work'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServiceAreasAreaRouteImport } from './routes/service-areas_.$area'
 import { Route as ServicesBasementRenovationsRouteImport } from './routes/services.basement-renovations'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const OurWorkRoute = OurWorkRouteImport.update({
   id: '/our-work',
   path: '/our-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServiceAreasRoute = ServiceAreasRouteImport.update({
@@ -79,6 +85,7 @@ const ServicesTileInstallationRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/service-areas': typeof ServiceAreasRoute
   '/service-areas_/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/our-work'
+    | '/privacy-policy'
     | '/service-areas'
     | '/service-areas/$area'
     | '/services/basement-renovations'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/our-work'
+    | '/privacy-policy'
     | '/service-areas'
     | '/service-areas/$area'
     | '/services/basement-renovations'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/our-work'
+    | '/privacy-policy'
     | '/service-areas'
     | '/service-areas_/$area'
     | '/services/basement-renovations'
@@ -155,6 +167,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OurWorkRoute: typeof OurWorkRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ServiceAreasRoute: typeof ServiceAreasRoute
   ServiceAreasAreaRoute: typeof ServiceAreasAreaRoute
   ServicesBasementRenovationsRoute: typeof ServicesBasementRenovationsRoute
@@ -179,6 +192,13 @@ declare module '@tanstack/react-router' {
       path: '/our-work'
       fullPath: '/our-work'
       preLoaderRoute: typeof OurWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/service-areas': {
@@ -243,6 +263,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OurWorkRoute: OurWorkRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   ServiceAreasRoute: ServiceAreasRoute,
   ServiceAreasAreaRoute: ServiceAreasAreaRoute,
   ServicesBasementRenovationsRoute: ServicesBasementRenovationsRoute,
