@@ -40,6 +40,48 @@ if (cfg.content.testimonials.length === 0)
     "no testimonials — the reviews section is hidden (correct unless you have real reviews)",
   );
 
+// Legacy URL migration (src/config/legacy-redirects.json): every destination must be a
+// real route, every #anchor must exist in the source, and there must be no chains or loops.
+{
+  const legacy = JSON.parse(readFileSync(join(root, "src/config/legacy-redirects.json"), "utf8"));
+  const routeFiles = readdirSync(join(root, "src/routes")).filter(
+    (f) => f.endsWith(".tsx") && !f.startsWith("__root"),
+  );
+  const routes = new Set(
+    routeFiles.map((f) => {
+      const name = f.replace(/\.tsx$/, "").replace(/_\.\$.*$/, "");
+      return name === "index" ? "/" : "/" + name.replace(/\./g, "/");
+    }),
+  );
+  const strip = (p) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  const sources = new Set(legacy.redirects.map((r) => strip(r.from)));
+  const removed = new Set(legacy.removed.map((r) => strip(r.path)));
+  const sourceText = readdirSync(join(root, "src/components/painting"))
+    .map((f) => readFileSync(join(root, "src/components/painting", f), "utf8"))
+    .join("\n");
+  for (const r of legacy.redirects) {
+    const u = new URL(r.to, "http://x");
+    if (!routes.has(u.pathname))
+      problems.push(`legacy redirect ${r.from} → ${r.to}: destination is not a route`);
+    if (u.hash && !sourceText.includes(`id="${u.hash.slice(1)}"`))
+      problems.push(`legacy redirect ${r.from} → ${r.to}: anchor ${u.hash} not found`);
+    if (strip(u.pathname) === strip(r.from) && !r.from.endsWith("/"))
+      problems.push(`legacy redirect ${r.from} would redirect to itself`);
+    if (sources.has(u.pathname) && u.pathname !== strip(r.from))
+      problems.push(
+        `legacy redirect ${r.from} → ${r.to}: destination is itself a redirect source (chain)`,
+      );
+    if (removed.has(u.pathname)) problems.push(`legacy redirect ${r.from} targets a removed page`);
+  }
+  for (const r of legacy.removed) {
+    if (sources.has(strip(r.path))) problems.push(`${r.path} is both removed and redirected`);
+    if (routes.has(strip(r.path))) problems.push(`${r.path} is marked removed but is a live route`);
+  }
+  notes.push(
+    `legacy redirects: ${legacy.redirects.length} permanent redirects, ${legacy.removed.length} intentional 404s (config verified)`,
+  );
+}
+
 // Service-area landing pages. Hard failures are technical or factual problems
 // (missing/duplicate fields, unknown projects, unverified claims). Content
 // quality is only a WARNING: it needs a human read, not an arbitrary word count.

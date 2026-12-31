@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { resolveLegacy } from "./lib/legacy-redirects";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,6 +48,20 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Legacy URL migration and trailing-slash normalization (permanent, server-side).
+      const url = new URL(request.url);
+      const legacy = resolveLegacy(url, request.method);
+      if (legacy?.kind === "redirect") {
+        return new Response(null, {
+          status: legacy.status,
+          headers: { location: legacy.location },
+        });
+      }
+      if (legacy?.kind === "not-found") {
+        // Let the app answer its normal 404 for the non-slash path (no redirect hop).
+        url.pathname = legacy.pathname;
+        request = new Request(url, request);
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

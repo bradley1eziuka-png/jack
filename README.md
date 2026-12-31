@@ -25,6 +25,7 @@ All business facts live in `src/config/site.config.json`; default copy in `src/c
 ## Before launch (see also LAUNCH-NOTES.md)
 
 - **Estimate form → Formspree.** Connected (`form.provider: formspree`, `formspreeId` in site.config.json). Success is shown only after Formspree answers 2xx with `ok:true`; any failure shows the honest error with the phone number and keeps the visitor's entries. Notification-email delivery still needs confirming in the Formspree dashboard (see LAUNCH-NOTES.md). Switching `provider` back to `demo` makes the form report "not connected" and never success.
+- **Legacy redirects.** Old corridorcustomsllc.com URLs are mapped in `src/config/legacy-redirects.json` and applied server-side in `src/server.ts` (301s, plus real 404s for retired pages). Test with `node scripts/test-redirects.mjs <base URL>`. See docs/SEO-MIGRATION.md section 5.
 - **Domain / indexing.** The site is `noindex` and robots.txt is Disallow-all. When the domain is ready set `seo.siteUrl` (no trailing slash) and `seo.allowIndexing: true`, then rebuild. This enables canonical/og:url, sitemap.xml, and removes noindex.
 - The phone number (248) 765-6740 and hours (Mon to Fri, 8 AM to 5 PM) are owner-confirmed. They live only in `site.config.json`.
 

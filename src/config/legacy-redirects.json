@@ -1,0 +1,81 @@
+{
+  "_comment": "Legacy corridorcustomsllc.com URL migration. Sources are the exact paths the old site served (all with a trailing slash). Read by src/lib/legacy-redirects.ts, scripts/check-site.mjs and scripts/test-redirects.mjs. Full rationale: docs/SEO-MIGRATION.md section 5.",
+  "redirects": [
+    {
+      "from": "/index.html",
+      "to": "/",
+      "reason": "Duplicate of the homepage (its canonical already pointed at /).",
+      "indexed": true
+    },
+    {
+      "from": "/services/basement-renovation/",
+      "to": "/services/basement-renovations",
+      "reason": "Same service; near-identical name.",
+      "indexed": true
+    },
+    {
+      "from": "/services/basement-finishing/",
+      "to": "/services/basement-renovations",
+      "reason": "Closest topical match. Pending owner confirmation that basement finishing is offered.",
+      "indexed": true
+    },
+    {
+      "from": "/services/tile-installation/",
+      "to": "/services/tile-installation",
+      "reason": "Direct replacement: the owner confirmed tile installation and it now has its own page.",
+      "indexed": true
+    },
+    {
+      "from": "/services/kitchen-and-bathroom-renovations/",
+      "to": "/#services",
+      "reason": "Combined kitchen and bathroom overview. The homepage services section lists the kitchen, bathroom and basement pages together, so neither service is favored.",
+      "indexed": true
+    },
+    {
+      "from": "/services/remodeling-services/",
+      "to": "/#services",
+      "reason": "Generic remodeling overview. The homepage services section is the whole-service overview. Pending owner confirmation.",
+      "indexed": true
+    },
+    {
+      "from": "/galleries/kitchen-and-bath/",
+      "to": "/our-work",
+      "reason": "The portfolio replaces the galleries.",
+      "indexed": true
+    },
+    {
+      "from": "/galleries/residential-projects/",
+      "to": "/our-work",
+      "reason": "The portfolio replaces the galleries.",
+      "indexed": true
+    },
+    {
+      "from": "/contact/",
+      "to": "/#estimate",
+      "reason": "Convenience redirect only. The legacy site redirected this to /#contact and it was never in the sitemap. The estimate form is at the top of the homepage.",
+      "indexed": false
+    }
+  ],
+  "removed": [
+    {
+      "path": "/services/custom-home-building/",
+      "reason": "No equivalent. Not the same service as custom carpentry. Pending owner confirmation."
+    },
+    {
+      "path": "/services/commercial-construction/",
+      "reason": "No equivalent; commercial work is not published. Pending owner confirmation."
+    },
+    {
+      "path": "/galleries/commercial-builds/",
+      "reason": "No equivalent. Pending owner confirmation."
+    },
+    {
+      "path": "/reviews/",
+      "reason": "Empty legacy page and no reviews on the new site. Pending owner confirmation."
+    },
+    {
+      "path": "/services/gener/",
+      "reason": "Truncated, near-empty page of unknown meaning. Pending owner confirmation."
+    }
+  ]
+}

@@ -9,7 +9,9 @@ Audit date: 2026-12-29. Audit and planning only. **Nothing was changed**: no DNS
 - The phone and hours rows in section 4 are resolved, and the "provisional" label was removed from the project documentation.
 - The legacy phone number **(248) 985-8381** is **not** carried over. Whether that number should forward, stay listed anywhere, or be retired is an open question (section 4).
 - **Still pending owner disposition:** Custom Home Building, Commercial Construction (and its gallery) and the truncated "Gener" page. Custom home building is **not** treated as equivalent to custom carpentry. Basement Finishing and Remodeling Services also remain open (section 3).
-- No redirects, DNS, indexing or form changes have been made.
+- _(Superseded by the 2026-12-30 migration update below: redirects are now implemented locally. DNS, indexing and business information are still unchanged.)_
+
+**Update 2026-12-30 (legacy redirects implemented locally; not deployed).** The permanent redirect mapping in section 5 is now implemented in code (`src/config/legacy-redirects.json`, `src/lib/legacy-redirects.ts`, hooked into `src/server.ts`) and verified locally. Nothing is committed or deployed, and DNS, the production domain and indexing are unchanged. Removed legacy pages return a genuine 404. See "Implemented redirect mapping" in section 5, including what still needs testing on a real Vercel deployment.
 
 How to read this document:
 
@@ -137,9 +139,87 @@ Everything else returns a real 404. There is **no** privacy, terms, reviews, abo
 
 Eight legacy communities, mostly in the metro-Detroit side, are absent from the new site. They have **not** been added. **OWNER**: confirm which are real service areas. The legacy list appears to be a template-style list, and the two sites imply different service territories (Royal Oak-based and metro Detroit versus Howell-based and Livingston/Oakland/Washtenaw/Wayne).
 
-## 5. Permanent redirect plan (NOT implemented; APPROVAL required)
+## 5. Permanent redirects (IMPLEMENTED locally; not deployed)
 
-### Principles
+### Implemented redirect mapping
+
+**How it works.** `src/server.ts` is the server entry used by both the local preview and the Vercel (Nitro) build. Before the app handles a request it calls `resolveLegacy()` (`src/lib/legacy-redirects.ts`), which reads `src/config/legacy-redirects.json`:
+
+1. A legacy URL in the `redirects` list gets a **301** to its destination in **one hop**. The query string is preserved; a `#anchor` in the destination is appended after it. Both the trailing-slash form and the non-slash form are matched.
+2. A legacy URL in the `removed` list is answered by the app's normal **404** page at the same URL (no redirect, no thin replacement page, no soft 404).
+3. Any other public path ending in `/` gets a **301** to the non-slash canonical, replacing the framework's temporary **307**. Only `GET` and `HEAD` are touched. Asset-like paths (a `.` in the last segment), `/_...` and `/api/...` are never rewritten, so form posts, server functions and assets are unaffected.
+4. Safety: paths containing `//` or `\` are left alone so a crafted URL cannot become a protocol-relative (open) redirect. `/services/tile-installation` (the canonical URL) is never redirected to itself.
+
+No `vercel.json` is needed or present, there is no client-side redirect and no meta refresh. `npm run check` validates the mapping (destinations are real routes, `#anchors` exist, no chains or loops, nothing both redirected and removed). `node scripts/test-redirects.mjs <baseUrl>` replays every legacy URL (slash, no-slash and query variants) plus canonical pages, normalization, unsafe paths, POST and asset checks against any running site, including a Vercel preview.
+
+**Destination notes.** `/#services` is the homepage services section (`id="services"`). It lists Kitchen, Bathroom, Basement, Custom Carpentry, Tile Installation and Handyman together, so the combined kitchen-and-bathroom page and the generic remodeling page reach every service rather than favoring one. `/#estimate` is the estimate form in the hero. Search engines ignore the fragment, so for ranking purposes these resolve to `/`.
+
+**`/contact/`** is a convenience redirect only. It was never in the legacy sitemap and the legacy site itself redirected it to `/#contact`; it does not preserve a verified indexed page.
+
+**Owner confirmation still applies** to: Basement Finishing, Remodeling Services, Custom Home Building, Commercial Construction, Commercial Builds gallery, Reviews and Gener. The 404 dispositions are defaults, not permanent decisions; a 410 should be used only if the owner confirms permanent removal.
+
+#### Results (locally verified, 2026-12-30)
+
+Tested with `scripts/test-redirects.mjs` against (a) `vite preview` of the production build and (b) the actual Vercel-preset function output (`.vercel/output/functions/__server.func`) behind a small harness that emulates Vercel's static-first, then function routing. Both: 60/60 checks passed.
+
+| Original legacy URL                           | HTTP response | Redirect destination             | Final status | Hops | Reason                                                                                                                                                                          | Local result |
+| --------------------------------------------- | ------------- | -------------------------------- | ------------ | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
+| `/index.html`                                 | 301           | `/`                              | 200          | 1    | Duplicate of the homepage (its canonical already pointed at /).                                                                                                                 | PASS         |
+| `/services/basement-renovation/`              | 301           | `/services/basement-renovations` | 200          | 1    | Same service; near-identical name.                                                                                                                                              | PASS         |
+| `/services/basement-finishing/`               | 301           | `/services/basement-renovations` | 200          | 1    | Closest topical match. Pending owner confirmation that basement finishing is offered.                                                                                           | PASS         |
+| `/services/tile-installation/`                | 301           | `/services/tile-installation`    | 200          | 1    | Direct replacement: the owner confirmed tile installation and it now has its own page.                                                                                          | PASS         |
+| `/services/kitchen-and-bathroom-renovations/` | 301           | `/#services`                     | 200          | 1    | Combined kitchen and bathroom overview. The homepage services section lists the kitchen, bathroom and basement pages together, so neither service is favored.                   | PASS         |
+| `/services/remodeling-services/`              | 301           | `/#services`                     | 200          | 1    | Generic remodeling overview. The homepage services section is the whole-service overview. Pending owner confirmation.                                                           | PASS         |
+| `/galleries/kitchen-and-bath/`                | 301           | `/our-work`                      | 200          | 1    | The portfolio replaces the galleries.                                                                                                                                           | PASS         |
+| `/galleries/residential-projects/`            | 301           | `/our-work`                      | 200          | 1    | The portfolio replaces the galleries.                                                                                                                                           | PASS         |
+| `/contact/`                                   | 301           | `/#estimate`                     | 200          | 1    | Convenience redirect only. The legacy site redirected this to /#contact and it was never in the sitemap. The estimate form is at the top of the homepage. (not an indexed page) | PASS         |
+| `/services/custom-home-building/`             | 404           | none (genuine 404)               | 404          | 0    | No equivalent. Not the same service as custom carpentry. Pending owner confirmation.                                                                                            | PASS         |
+| `/services/commercial-construction/`          | 404           | none (genuine 404)               | 404          | 0    | No equivalent; commercial work is not published. Pending owner confirmation.                                                                                                    | PASS         |
+| `/galleries/commercial-builds/`               | 404           | none (genuine 404)               | 404          | 0    | No equivalent. Pending owner confirmation.                                                                                                                                      | PASS         |
+| `/reviews/`                                   | 404           | none (genuine 404)               | 404          | 0    | Empty legacy page and no reviews on the new site. Pending owner confirmation.                                                                                                   | PASS         |
+| `/services/gener/`                            | 404           | none (genuine 404)               | 404          | 0    | Truncated, near-empty page of unknown meaning. Pending owner confirmation.                                                                                                      | PASS         |
+
+Final status is the status of the redirect target after following it; "hops" counts redirect responses. A destination with a `#anchor` was additionally confirmed in Chromium and WebKit (desktop and mobile): the page lands on `/` with the query string intact and the target section on screen.
+
+#### Non-slash and query-string variants
+
+The legacy site answered non-slash URLs with 404, so these variants carry no historic equity; they are handled so that either form resolves cleanly.
+
+| Legacy URL                                    | Without trailing slash                     | With query `?utm_source=t&x=1`                              |
+| --------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------- |
+| `/index.html`                                 | n/a (no slash form)                        | 301 → /?utm_source=t&x=1 → 200                              |
+| `/services/basement-renovation/`              | 301 → /services/basement-renovations → 200 | 301 → /services/basement-renovations?utm_source=t&x=1 → 200 |
+| `/services/basement-finishing/`               | 301 → /services/basement-renovations → 200 | 301 → /services/basement-renovations?utm_source=t&x=1 → 200 |
+| `/services/tile-installation/`                | 200 (canonical, no redirect)               | 301 → /services/tile-installation?utm_source=t&x=1 → 200    |
+| `/services/kitchen-and-bathroom-renovations/` | 301 → /#services → 200                     | 301 → /?utm_source=t&x=1#services → 200                     |
+| `/services/remodeling-services/`              | 301 → /#services → 200                     | 301 → /?utm_source=t&x=1#services → 200                     |
+| `/galleries/kitchen-and-bath/`                | 301 → /our-work → 200                      | 301 → /our-work?utm_source=t&x=1 → 200                      |
+| `/galleries/residential-projects/`            | 301 → /our-work → 200                      | 301 → /our-work?utm_source=t&x=1 → 200                      |
+| `/contact/`                                   | 301 → /#estimate → 200                     | 301 → /?utm_source=t&x=1#estimate → 200                     |
+| `/services/custom-home-building/`             | 404                                        | 404                                                         |
+| `/services/commercial-construction/`          | 404                                        | 404                                                         |
+| `/galleries/commercial-builds/`               | 404                                        | 404                                                         |
+| `/reviews/`                                   | 404                                        | 404                                                         |
+| `/services/gener/`                            | 404                                        | 404                                                         |
+
+Other normalization results: `/our-work/?a=1`, `/services/kitchen-renovations/?a=1` and `/service-areas/canton-mi/?a=1` each return one 301 to the non-slash URL with the query preserved, then 200. `/this-page-does-not-exist/` returns 301 then 404. A `POST` to a slash URL never receives a 301. `//evil.example/` and `/\evil.example/` never produce an off-site redirect.
+
+#### Verified locally vs still requiring a real Vercel deployment
+
+| Behavior                                                                                                                                                                                                                   | Status                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Redirect status, destination, hops, query preservation, 404s, canonical pages (`vite preview` and the Vercel-preset function output)                                                                                       | **Verified locally**                                                                                      |
+| Sitemap in a simulated production build (placeholder domain): 14 URLs, no legacy URL, all 14 pages 200 with self-canonical and no robots meta                                                                              | **Verified locally** (scratch copy only; real config untouched)                                           |
+| Anchors `/#services` and `/#estimate` scroll into view after redirect                                                                                                                                                      | **Verified locally** (Chromium and WebKit)                                                                |
+| Real Vercel routing: that Vercel forwards slash and legacy paths to the function unchanged and does not add its own redirect, that 301 responses are not cached or rewritten by the edge, and that `HEAD` behaves the same | **Needs testing on a Vercel preview.** Run `node scripts/test-redirects.mjs https://<preview>.vercel.app` |
+| `www` to apex and HTTP to HTTPS, and the exact `Location` host (rules emit relative `Location` values)                                                                                                                     | **Needs testing** once the production domain is attached (platform domain setting, not app code)          |
+| Google's handling, recrawl and indexing                                                                                                                                                                                    | **Not verifiable until launch**                                                                           |
+
+#### Original proposal (2026-12-29) and what changed
+
+The table below is the original proposal. Changes in the implementation: `/services/kitchen-and-bathroom-renovations/` and `/services/remodeling-services/` go to `/#services` (not the kitchen page and `/`); `/reviews/` is a genuine 404, not a redirect to `/`; the "410 or 404" rows are 404; `/sitemap` was **not** implemented because `sitemap.xml` does not exist on staging; the framework's temporary 307 trailing-slash redirect is replaced by a permanent 301.
+
+### Principles (original proposal)
 
 - Single-hop redirects only. Destinations are the **non-trailing-slash** forms the new site actually serves.
 - **VERIFIED problem:** the new site answers trailing-slash URLs (for example `/our-work/`) with a **307 temporary** redirect to the non-slash path. Every legacy URL ends in a slash. A redirect that targets a slash URL, or relies on the app to normalize, creates a chain (301 then 307). Make each legacy rule point straight at the final non-slash URL. Also consider making the new site's slash normalization permanent (308) or relying on canonicals. That is a code change needing approval.
@@ -238,7 +318,7 @@ Findings come from the repository and a local simulation: a scratch copy built w
 4. **Service decisions** for Custom Home Building, Commercial Construction (and its gallery), the truncated "Gener" page, Remodeling Services and Basement Finishing, which decide rows 5, 7 and 11 to 15 of the redirect table (the Tile Installation question is resolved).
 5. **DNS control.** Confirm the registrar and where DNS lives (Cloudflare vs Namecheap).
 6. **Approve the production config change** and a **host-aware indexing guard** for previews.
-7. **Redirect implementation** (not started; the table above is the proposal).
+7. **Redirects are implemented locally but not deployed or approved.** Test on a Vercel preview (`node scripts/test-redirects.mjs <preview URL>`) and get approval before launch. The 404 dispositions for the five pending legacy pages need owner confirmation.
 
 **Should be decided (not blocking):** "insured / locally owned / free estimate" claims, service-area additions (8 missing communities), Facebook and Google profile URLs for `sameAs`, privacy and terms pages (needed if SMS follow-up is planned), analytics (GTM or other), a real reviews presence, whether to make the trailing-slash redirect permanent.
 
