@@ -56,7 +56,7 @@
     "favicon": "/brand/favicon.ico"
   },
   "services": {
-    "enabled": ["kitchen", "bathroom", "basement", "handyman"],
+    "enabled": ["kitchen", "bathroom", "basement", "carpentry", "tile", "handyman"],
     "overrides": {}
   },
   "content": {

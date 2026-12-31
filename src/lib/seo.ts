@@ -198,7 +198,7 @@ export function areaServiceJsonLd(area: { name: string; label: string; path: str
     "@type": "Service",
     name: area.h1,
     serviceType: "Home remodeling",
-    description: `Kitchen, bathroom and basement renovations and handyman services for homeowners in ${area.label}.`,
+    description: `Kitchen, bathroom and basement renovations, custom carpentry, tile installation and handyman services for homeowners in ${area.label}.`,
     ...(SITE_URL && { url: `${SITE_URL}${area.path}` }),
     provider: businessRef(),
     areaServed: { "@type": "City", name: area.label },

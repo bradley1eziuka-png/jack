@@ -1,6 +1,6 @@
 # Launch notes
 
-1. Confirm public phone number (provisional: (248) 765-6740) and email.
+1. Public phone number (248) 765-6740 and hours Monday to Friday 8 AM to 5 PM are owner-confirmed (2026-12-30). Confirm the public email, and decide what happens to the legacy site's phone number, (248) 985-8381.
 2. Connect the estimate form (Formspree ID or GoHighLevel inbound-webhook URL) in `src/config/site.config.json` → `form`. Test with a real Corridor Customs inbox.
 3. Add a privacy policy / terms page if SMS or marketing follow-up is planned; the form only says "you agree to be contacted about your project".
 4. Buy/connect domain; set `seo.siteUrl` and `seo.allowIndexing: true`; rebuild; submit sitemap. Regenerate `public/brand/og-image.jpg` is already branded; og:image becomes absolute once siteUrl is set.

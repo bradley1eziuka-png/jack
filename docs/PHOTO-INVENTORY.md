@@ -10,6 +10,15 @@ Inventory of the client's `New images/` folder (95 files). `#` is the contact-sh
 
 Project ids are internal (`KIT-01`, `BATH-02`, …). A `?` means the grouping is unconfirmed. Status notes: BSMT-02 is published with the neutral `unconfirmed` status (owner has not confirmed it is complete); HOME-01 (laundry) stays labeled In Progress; the beverage bar (38) is published standalone as KIT-04, not grouped with KIT-01.
 
+## Photo assignment for Custom Carpentry and Tile Installation (2026-12-30)
+
+Existing published photos were reused (no new image files). Each image was inspected before assignment; the pages say the photos show finished spaces and that each project's scope differed, because the images do not show who did every part of the work.
+
+- **Custom Carpentry page** (`services: ["carpentry"]`): HOME-04 and HOME-03 (closet shelving and drawers; the units look like a modular shelving system, so the page claims installation and built-in storage, not custom fabrication), HOME-05 (pantry shelving with a butcher-block counter), HOME-08 (entry bench with cubbies, paneled back), HOME-02 (kitchen nook paneling and bench, in progress) and HOME-01 (laundry cabinets, paneled counter base and butcher-block counter, in progress). Kitchen cabinetry projects were not added: the photos do not show whether the cabinets were built or only installed.
+- **Tile Installation page** (`services: ["tile"]`): BATH-01, BATH-02 and BATH-03 (shower and floor tile at several stages) and HOME-06 (checkerboard tile floor). These projects stay on the bathroom page (and HOME-06 on the handyman page) as well.
+- **Herringbone flooring (HOME-07) was not assigned to Tile Installation.** The photos show wood-look plank flooring laid in a herringbone pattern, not tile. It stays on the handyman page. Owner to say whether it should be described differently.
+- Hero images are reused: custom carpentry uses the laundry-room crop (also the handyman hero) and tile installation uses the bathroom crop (also the bathroom hero). Owner can supply dedicated wide photos later.
+
 ## Adding new photos later
 
 1. Drop the files in the client folder, add them to `docs/photo-inventory.json` (new `n`, file name).

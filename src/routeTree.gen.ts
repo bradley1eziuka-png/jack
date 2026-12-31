@@ -15,8 +15,10 @@ import { Route as ServiceAreasRouteImport } from './routes/service-areas'
 import { Route as ServiceAreasAreaRouteImport } from './routes/service-areas_.$area'
 import { Route as ServicesBasementRenovationsRouteImport } from './routes/services.basement-renovations'
 import { Route as ServicesBathroomRenovationsRouteImport } from './routes/services.bathroom-renovations'
+import { Route as ServicesCustomCarpentryRouteImport } from './routes/services.custom-carpentry'
 import { Route as ServicesHandymanServicesRouteImport } from './routes/services.handyman-services'
 import { Route as ServicesKitchenRenovationsRouteImport } from './routes/services.kitchen-renovations'
+import { Route as ServicesTileInstallationRouteImport } from './routes/services.tile-installation'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -50,6 +52,11 @@ const ServicesBathroomRenovationsRoute =
     path: '/services/bathroom-renovations',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesCustomCarpentryRoute = ServicesCustomCarpentryRouteImport.update({
+  id: '/services/custom-carpentry',
+  path: '/services/custom-carpentry',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesHandymanServicesRoute =
   ServicesHandymanServicesRouteImport.update({
     id: '/services/handyman-services',
@@ -62,6 +69,12 @@ const ServicesKitchenRenovationsRoute =
     path: '/services/kitchen-renovations',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesTileInstallationRoute =
+  ServicesTileInstallationRouteImport.update({
+    id: '/services/tile-installation',
+    path: '/services/tile-installation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -70,8 +83,10 @@ export interface FileRoutesByFullPath {
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
+  '/services/custom-carpentry': typeof ServicesCustomCarpentryRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
   '/services/kitchen-renovations': typeof ServicesKitchenRenovationsRoute
+  '/services/tile-installation': typeof ServicesTileInstallationRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -80,8 +95,10 @@ export interface FileRoutesByTo {
   '/service-areas/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
+  '/services/custom-carpentry': typeof ServicesCustomCarpentryRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
   '/services/kitchen-renovations': typeof ServicesKitchenRenovationsRoute
+  '/services/tile-installation': typeof ServicesTileInstallationRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -91,8 +108,10 @@ export interface FileRoutesById {
   '/service-areas_/$area': typeof ServiceAreasAreaRoute
   '/services/basement-renovations': typeof ServicesBasementRenovationsRoute
   '/services/bathroom-renovations': typeof ServicesBathroomRenovationsRoute
+  '/services/custom-carpentry': typeof ServicesCustomCarpentryRoute
   '/services/handyman-services': typeof ServicesHandymanServicesRoute
   '/services/kitchen-renovations': typeof ServicesKitchenRenovationsRoute
+  '/services/tile-installation': typeof ServicesTileInstallationRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,8 +122,10 @@ export interface FileRouteTypes {
     | '/service-areas/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
+    | '/services/custom-carpentry'
     | '/services/handyman-services'
     | '/services/kitchen-renovations'
+    | '/services/tile-installation'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -113,8 +134,10 @@ export interface FileRouteTypes {
     | '/service-areas/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
+    | '/services/custom-carpentry'
     | '/services/handyman-services'
     | '/services/kitchen-renovations'
+    | '/services/tile-installation'
   id:
     | '__root__'
     | '/'
@@ -123,8 +146,10 @@ export interface FileRouteTypes {
     | '/service-areas_/$area'
     | '/services/basement-renovations'
     | '/services/bathroom-renovations'
+    | '/services/custom-carpentry'
     | '/services/handyman-services'
     | '/services/kitchen-renovations'
+    | '/services/tile-installation'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -134,8 +159,10 @@ export interface RootRouteChildren {
   ServiceAreasAreaRoute: typeof ServiceAreasAreaRoute
   ServicesBasementRenovationsRoute: typeof ServicesBasementRenovationsRoute
   ServicesBathroomRenovationsRoute: typeof ServicesBathroomRenovationsRoute
+  ServicesCustomCarpentryRoute: typeof ServicesCustomCarpentryRoute
   ServicesHandymanServicesRoute: typeof ServicesHandymanServicesRoute
   ServicesKitchenRenovationsRoute: typeof ServicesKitchenRenovationsRoute
+  ServicesTileInstallationRoute: typeof ServicesTileInstallationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -182,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesBathroomRenovationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/custom-carpentry': {
+      id: '/services/custom-carpentry'
+      path: '/services/custom-carpentry'
+      fullPath: '/services/custom-carpentry'
+      preLoaderRoute: typeof ServicesCustomCarpentryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/handyman-services': {
       id: '/services/handyman-services'
       path: '/services/handyman-services'
@@ -196,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesKitchenRenovationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/tile-installation': {
+      id: '/services/tile-installation'
+      path: '/services/tile-installation'
+      fullPath: '/services/tile-installation'
+      preLoaderRoute: typeof ServicesTileInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -206,8 +247,10 @@ const rootRouteChildren: RootRouteChildren = {
   ServiceAreasAreaRoute: ServiceAreasAreaRoute,
   ServicesBasementRenovationsRoute: ServicesBasementRenovationsRoute,
   ServicesBathroomRenovationsRoute: ServicesBathroomRenovationsRoute,
+  ServicesCustomCarpentryRoute: ServicesCustomCarpentryRoute,
   ServicesHandymanServicesRoute: ServicesHandymanServicesRoute,
   ServicesKitchenRenovationsRoute: ServicesKitchenRenovationsRoute,
+  ServicesTileInstallationRoute: ServicesTileInstallationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

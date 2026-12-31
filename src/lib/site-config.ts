@@ -40,7 +40,12 @@ const heroDefaults = DEFAULT_CONTENT.hero;
 export const COPY = {
   hero: withDefaults(heroDefaults, content.hero),
   about: withDefaults(DEFAULT_CONTENT.about, content.about),
-  faqs: content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs,
+  faqs: (content.faqs && content.faqs.length > 0 ? content.faqs : DEFAULT_CONTENT.faqs).map(
+    (f) => ({
+      q: f.q,
+      a: f.a.replaceAll("{phone}", BUSINESS_PHONE),
+    }),
+  ),
   footerBlurb: content.footerBlurb || DEFAULT_CONTENT.footerBlurb,
   finalCta: withDefaults(DEFAULT_CONTENT.finalCta, content.finalCta),
   testimonials: content.testimonials,

@@ -17,6 +17,8 @@ const SERVICE_PATHS = {
   kitchen: "kitchen-renovations",
   bathroom: "bathroom-renovations",
   basement: "basement-renovations",
+  carpentry: "custom-carpentry",
+  tile: "tile-installation",
   handyman: "handyman-services",
 };
 

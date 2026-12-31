@@ -26,11 +26,11 @@ All business facts live in `src/config/site.config.json`; default copy in `src/c
 
 - **Form is not connected.** Set `form.provider` + `formspreeId` or `webhookUrl` in site.config.json. Until then it shows "Form Not Connected Yet" and never reports success.
 - **Domain / indexing.** The site is `noindex` and robots.txt is Disallow-all. When the domain is ready set `seo.siteUrl` (no trailing slash) and `seo.allowIndexing: true`, then rebuild. This enables canonical/og:url, sitemap.xml, and removes noindex.
-- Confirm the phone number, (248) 765-6740, which was provided for lead alerts.
+- The phone number (248) 765-6740 and hours (Mon to Fri, 8 AM to 5 PM) are owner-confirmed. They live only in `site.config.json`.
 
 ## Photos and portfolio
 
-Projects (`src/lib/projects.ts`) group every photo of a real renovation; the homepage "Our Work", the four service pages, and `/our-work` all read from that list. Photos are processed from the client's folder by `scripts/process-photos.py` using `content/published-photos.json`; see `docs/PHOTO-INVENTORY.md` for the full inventory, decisions, and the add-photos checklist. A project is marked `completed` only when its photos show finished work; otherwise it is labelled **In Progress**.
+Projects (`src/lib/projects.ts`) group every photo of a real renovation; the homepage "Our Work", the six service pages, and `/our-work` all read from that list. Photos are processed from the client's folder by `scripts/process-photos.py` using `content/published-photos.json`; see `docs/PHOTO-INVENTORY.md` for the full inventory, decisions, and the add-photos checklist. A project is marked `completed` only when its photos show finished work; otherwise it is labelled **In Progress**.
 
 Project status is `completed`, `in-progress` (shown with an **In Progress** badge) or `unconfirmed` (photos show the work but completion has not been confirmed; no badge). Finished projects always sort ahead of in-progress ones.
 

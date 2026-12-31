@@ -2,6 +2,9 @@
 // Default site copy for Corridor Customs. Any field can be overridden in
 // site.config.json → content.
 //
+// Use {phone} where the business phone belongs; src/lib/site-config.ts fills it in
+// from site.config.json so there is a single source of truth.
+//
 // Rules for this file: no invented claims. No years in business, project
 // counts, ratings, reviews, licensing/insurance, warranties, financing,
 // "free" offers, timelines, or emergency availability unless the owner has
@@ -27,7 +30,7 @@ export const DEFAULT_CONTENT = {
   faqs: [
     {
       q: "What home remodeling services does Corridor Customs offer?",
-      a: "Kitchen, bathroom, and basement renovations are our main focus. We also offer handyman services for home repairs, maintenance, and smaller home improvement projects.",
+      a: "Kitchen, bathroom, and basement renovations are our main focus. We also offer custom carpentry, tile installation, and handyman services for home repairs, maintenance, and smaller home improvement projects.",
     },
     {
       q: "What areas does Corridor Customs serve?",
@@ -35,7 +38,7 @@ export const DEFAULT_CONTENT = {
     },
     {
       q: "How do I request a renovation estimate?",
-      a: "Fill out the form at the top of this page or call (248) 765-6740. Share a few details about your project and we'll be in touch to talk through the next steps.",
+      a: "Fill out the form at the top of this page or call {phone}. Share a few details about your project and we'll be in touch to talk through the next steps.",
     },
     {
       q: "Does Corridor Customs handle smaller home improvement projects?",
@@ -47,13 +50,13 @@ export const DEFAULT_CONTENT = {
     },
   ],
   footerBlurb:
-    "Kitchen, bathroom, and basement remodeling, plus dependable handyman services, for homeowners in Howell, Michigan, and the surrounding communities.",
+    "Kitchen, bathroom, and basement remodeling, plus custom carpentry, tile installation, and dependable handyman services, for homeowners in Howell, Michigan, and the surrounding communities.",
   finalCta: {
     title: "Request an Estimate for Your Home Renovation",
     body: "Whether it's a small repair or a full renovation, the first step is a conversation.",
   },
   seo: {
     description:
-      "Corridor Customs provides kitchen, bathroom, and basement remodeling and handyman services in Howell, MI, and surrounding communities. Request an estimate.",
+      "Corridor Customs provides kitchen, bathroom, and basement remodeling, custom carpentry, tile installation, and handyman services in Howell, MI, and surrounding communities. Request an estimate.",
   },
 } as const;

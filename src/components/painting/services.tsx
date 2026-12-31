@@ -5,8 +5,9 @@ import { PhotoImg } from "./photo";
 import { SectionHeading } from "./section-heading";
 
 // Homepage services: the first three enabled services (kitchen, bathroom,
-// basement) are the featured cards. Anything after them (handyman) appears as a
-// slimmer secondary row so it stays available without competing for attention.
+// basement) are the featured photo cards. Anything after them (custom carpentry,
+// tile installation, handyman) appears as a row of slimmer cards so each stays
+// available without competing for attention.
 const FEATURED = SERVICE_LIST.slice(0, 3);
 const SECONDARY = SERVICE_LIST.slice(3);
 
@@ -17,7 +18,7 @@ export function Services() {
         <SectionHeading
           eyebrow="What We Do"
           title="Kitchen, Bathroom & Basement Renovations"
-          description="Remodeling planned around how you live and finished with care, plus handyman help for repairs and smaller projects."
+          description="Remodeling planned around how you live and finished with care, plus custom carpentry, tile installation, and handyman help for repairs and smaller projects."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
@@ -54,29 +55,31 @@ export function Services() {
           ))}
         </div>
 
-        {SECONDARY.map((service) => (
-          <a
-            key={service.title}
-            href={service.path}
-            className="group mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-secondary/50 p-6 transition-colors hover:border-brand/40 hover:bg-secondary sm:flex-row sm:items-center sm:justify-between sm:p-7 lg:mt-8"
-          >
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
-                Also Available
-              </p>
-              <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-primary">
-                {service.title}
-              </h3>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-                {service.shortDescription}
-              </p>
-            </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand transition-all group-hover:gap-2.5">
-              Learn about {service.title.toLowerCase()}
-              <ArrowRight className="size-4" />
-            </span>
-          </a>
-        ))}
+        {SECONDARY.length > 0 && (
+          <div className="mt-6 grid gap-6 sm:grid-cols-3 lg:mt-8 lg:gap-8">
+            {SECONDARY.map((service) => (
+              <a
+                key={service.title}
+                href={service.path}
+                className="group flex flex-col rounded-2xl border border-border bg-secondary/50 p-6 transition-colors hover:border-brand/40 hover:bg-secondary sm:p-7"
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
+                  Also Available
+                </p>
+                <h3 className="mt-1.5 font-display text-xl font-semibold tracking-tight text-primary">
+                  {service.title}
+                </h3>
+                <p className="mt-2 flex-1 text-[0.95rem] leading-relaxed text-muted-foreground">
+                  {service.shortDescription}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-all group-hover:gap-2.5">
+                  Learn about {service.title.toLowerCase()}
+                  <ArrowRight className="size-4" />
+                </span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

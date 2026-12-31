@@ -8,6 +8,8 @@
 | `/services/kitchen-renovations`     | kitchen remodeling Howell MI       | kitchen renovations, kitchen remodeler                                                                                  |
 | `/services/bathroom-renovations`    | bathroom remodeling Howell MI      | bathroom renovations, bathroom remodeler                                                                                |
 | `/services/basement-renovations`    | basement remodeling Howell MI      | basement renovations                                                                                                    |
+| `/services/custom-carpentry`        | custom carpentry Howell MI         | built-in shelving, closet storage, built-in bench, cabinetry (only work the photos support)                             |
+| `/services/tile-installation`       | tile installation Howell MI        | shower tile, bathroom floor tile, tile flooring                                                                         |
 | `/services/handyman-services`       | handyman services Howell MI        | home repairs, local handyman, home maintenance                                                                          |
 | `/our-work`                         | remodeling project gallery         | kitchen, bathroom, basement, home improvement projects                                                                  |
 | `/service-areas`                    | (navigational) areas served        | Brighton, South Lyon, Fenton, Holly, Ann Arbor, Plymouth, Dexter, Royal Oak, Madison Heights, Oak Park, Canton, Milford |
@@ -42,7 +44,7 @@ Caveat: a robots.txt Disallow stops crawlers from _seeing_ the noindex tag, and 
 2. `npm run build` — the prebuild script writes an Allow `robots.txt` with a `Sitemap:` line and `public/sitemap.xml` (home, service-areas, our-work, 5 city pages, 4 services). It refuses to run if indexing is on but `siteUrl` is empty.
 3. Deploy to production only (not previews). Confirm: no `noindex` meta, canonical is self-referencing, `/robots.txt` and `/sitemap.xml` load, JSON-LD shows `@id`/`url` on the new domain.
 4. Add the domain to Google Search Console (HTML-tag method: put the token in `seo.googleSiteVerification`, rebuild, verify). Submit `/sitemap.xml`.
-5. URL-inspect `/`, `/service-areas`, the five city pages and the four service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
+5. URL-inspect `/`, `/service-areas`, the five city pages and the six service pages; request indexing. (Submitting a sitemap or requesting indexing does not guarantee indexing or rankings.)
 6. Verify canonicals, watch Pages/Indexing and Performance reports; check the Rich Results Test on one service page.
 7. Connect the lead form first. Only then add analytics (GA4 etc.) with the right account and a privacy policy; nothing is wired today.
 8. Verify real lead conversions end to end.

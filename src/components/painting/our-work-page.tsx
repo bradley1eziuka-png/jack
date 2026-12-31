@@ -3,7 +3,7 @@ import { ArrowRight, ChevronRight, Phone } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { ACTIVE_CATEGORIES, CATEGORY_LABELS, PROJECTS, type ProjectCategory } from "@/lib/projects";
-import { SERVICE_LIST } from "@/lib/services-data";
+import { SERVICE_LIST, isServiceEnabled } from "@/lib/services-data";
 import { cn } from "@/lib/utils";
 import { ctaButton } from "./buttons";
 import { ProgressStrip } from "./progress-strip";
@@ -11,19 +11,31 @@ import { ProjectGrid } from "./project-gallery";
 import { ProjectVideos } from "./project-videos";
 import { SectionHeading } from "./section-heading";
 
-type Filter = "all" | ProjectCategory;
+// Category filters plus two service filters: custom carpentry and tile installation
+// cut across the room-based categories (a tiled shower is a bathroom AND tile work).
+type Filter = "all" | ProjectCategory | "carpentry" | "tile";
+const SERVICE_FILTERS = [
+  { key: "carpentry", label: "Custom Carpentry" },
+  { key: "tile", label: "Tile Installation" },
+] as const;
 
 // Dedicated portfolio page: one card per project, filterable by category, with
 // every project's extra photos available in the viewer, then the projects that
 // have documented progress stages.
 export function OurWorkPage() {
   const [filter, setFilter] = useState<Filter>("all");
-  const shown = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const shown =
+    filter === "all"
+      ? PROJECTS
+      : filter === "carpentry" || filter === "tile"
+        ? PROJECTS.filter((p) => p.services.includes(filter))
+        : PROJECTS.filter((p) => p.category === filter);
   const withStages = shown.filter((p) => (p.stages?.length ?? 0) > 1);
   const withVideos = shown.filter((p) => (p.videos?.length ?? 0) > 0);
   const filters: { key: Filter; label: string }[] = [
     { key: "all", label: "All Projects" },
     ...ACTIVE_CATEGORIES.map((c) => ({ key: c, label: CATEGORY_LABELS[c] })),
+    ...SERVICE_FILTERS.filter((f) => isServiceEnabled(f.key)),
   ];
 
   return (
@@ -49,9 +61,9 @@ export function OurWorkPage() {
             Explore Our Remodeling Projects
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-            Photographs of kitchen, bathroom, basement, and home improvement work by Corridor
-            Customs. Each project groups its photos together, and projects photographed mid-work are
-            labeled In Progress.
+            Photographs of kitchen, bathroom, basement, carpentry, tile, and home improvement work
+            by Corridor Customs. Each project groups its photos together, and projects photographed
+            mid-work are labeled In Progress.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "white", size: "lg" })}>

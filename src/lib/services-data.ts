@@ -1,10 +1,12 @@
 // ───────────────────────────────────────────────────────────────────────────
 // Service content for Corridor Customs.
 //
-// Every service page is generated from this single source so all four pages
+// Every service page is generated from this single source so all pages
 // share one voice, layout, and visual system. Copy sticks to what the owner
-// has stated: kitchen, bathroom, and basement renovations plus handyman work.
-// No specialty trades (plumbing, electrical, structural, design) are claimed.
+// has stated: kitchen, bathroom, and basement renovations, custom carpentry,
+// tile installation, and handyman work. No specialty trades (plumbing,
+// electrical, structural, design) are claimed, and no materials, brands,
+// credentials, or experience are stated beyond what the project photos show.
 //
 // To hide a service, remove its key from site.config.json → services.enabled.
 // Its page then returns 404 and it disappears from nav, footer, homepage,
@@ -13,6 +15,7 @@
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { PHOTOS, type Photo } from "./photos";
+import { BUSINESS_PHONE } from "./site-config";
 
 export type ServiceStep = { number: string; title: string; description: string };
 export type ServiceBenefit = { title: string; description: string };
@@ -44,6 +47,10 @@ export interface ServiceConfig {
   featureImage: Photo;
   /** Photo for this service's card on the home page (4:3 frame). */
   cardImage: Photo;
+  /** Optional sentence shown under the project photos heading (scope caveats). */
+  projectsNote?: string;
+  /** Contextual links to other service pages: a sentence, then the linked service title. */
+  related?: { key: ServiceKey; text: string }[];
 }
 
 const SHARED_PROCESS: ServiceStep[] = [
@@ -110,7 +117,7 @@ const BASE_SERVICES = {
     faqs: [
       {
         q: "How do I get started with a kitchen renovation?",
-        a: "Use the estimate form on our home page or call (248) 765-6740. Tell us about your kitchen, what isn't working, and what you'd like to change, and we'll be in touch to discuss the next steps.",
+        a: `Use the estimate form on our home page or call ${BUSINESS_PHONE}. Tell us about your kitchen, what isn't working, and what you'd like to change, and we'll be in touch to discuss the next steps.`,
       },
       {
         q: "What should I consider before remodeling my kitchen?",
@@ -121,6 +128,7 @@ const BASE_SERVICES = {
         a: "Yes. Some homeowners want a full renovation and others want a few focused updates. Tell us what you have in mind and we'll talk through the options.",
       },
     ],
+    related: [{ key: "carpentry", text: "Planning storage or built-ins elsewhere in your home?" }],
     heroImage: PHOTOS.heroKitchenWide,
     featureImage: PHOTOS.kitchenWideIsland,
     cardImage: PHOTOS.kitchenWideIsland,
@@ -170,7 +178,7 @@ const BASE_SERVICES = {
     faqs: [
       {
         q: "How do I get started with a bathroom renovation?",
-        a: "Use the estimate form on our home page or call (248) 765-6740. Share what you'd like to update and we'll be in touch.",
+        a: `Use the estimate form on our home page or call ${BUSINESS_PHONE}. Share what you'd like to update and we'll be in touch.`,
       },
       {
         q: "What information should I provide about my bathroom project?",
@@ -181,6 +189,7 @@ const BASE_SERVICES = {
         a: "Tiled showers are part of the work shown in our photos. Tell us about your bathroom and what you'd like to change, and we'll talk through what's possible.",
       },
     ],
+    related: [{ key: "tile", text: "Tile is a big part of most bathroom projects." }],
     heroImage: PHOTOS.heroBathroomWide,
     featureImage: PHOTOS.showerWhiteFixtures,
     cardImage: PHOTOS.bathTub,
@@ -238,12 +247,154 @@ const BASE_SERVICES = {
       },
       {
         q: "How do I request a basement estimate?",
-        a: "Use the form on our home page or call (248) 765-6740. A few details about the space and your goals is all you need to begin.",
+        a: `Use the form on our home page or call ${BUSINESS_PHONE}. A few details about the space and your goals is all you need to begin.`,
+      },
+    ],
+    related: [
+      {
+        key: "carpentry",
+        text: "Built-in shelving and storage can help a finished basement stay organized.",
       },
     ],
     heroImage: PHOTOS.heroBasementWide,
     featureImage: PHOTOS.basementPaintedMain,
     cardImage: PHOTOS.basementPaintedMain,
+  },
+
+  carpentry: {
+    slug: "custom-carpentry",
+    path: "/services/custom-carpentry",
+    title: "Custom Carpentry",
+    h1: "Custom Carpentry in Howell, MI",
+    metaTitle: "Custom Carpentry in Howell, MI | Corridor Customs",
+    metaDescription:
+      "Custom carpentry in Howell, MI from Corridor Customs: built-in storage, shelving, benches and cabinetry for your home. See project photos and request an estimate.",
+    formLabel: "Custom Carpentry",
+    eyebrow: "Custom Carpentry",
+    shortDescription:
+      "Built-in storage, shelving, benches and cabinetry planned around your space and installed with careful workmanship.",
+    explanation: {
+      title: "Carpentry That Fits the Way You Live",
+      body: "The right built-in makes a room work harder. Corridor Customs helps homeowners in Howell and the surrounding communities with custom carpentry that adds storage, organization, and a finished look to the spaces they use every day.\n\nThe photos on this page show the kind of work we take on: closet shelving and drawers, corner pantry shelving, an entry bench with cubbies, and cabinetry with a butcher-block counter. Every space is different, so the plan starts with how you'll use it and what you'd like it to look like when it's done.",
+    },
+    planning: {
+      title: "Planning a Custom Carpentry Project",
+      points: [
+        "What it needs to hold: coats and shoes, clothing, pantry items, laundry supplies, books, or something else.",
+        "Where it will go: a closet, entry, pantry, laundry room, nook, or another spot. Photos and rough measurements help.",
+        "How you'll use it: whether you need shelves, drawers, hooks, a seat, a counter, or a mix.",
+        "The look: how it should sit alongside your existing trim, cabinets, and flooring.",
+        "Timing: whether it's a stand-alone project or part of a larger renovation.",
+      ],
+    },
+    benefits: [
+      {
+        title: "Planned Around Your Space",
+        description:
+          "Storage and built-ins shaped by the room, the way you use it, and your style.",
+      },
+      {
+        title: "Practical Storage",
+        description: "Shelving, drawers, and seating that make everyday routines easier.",
+      },
+      {
+        title: "Careful Finishing",
+        description:
+          "Clean lines and tidy details so the finished piece looks like part of the home.",
+      },
+    ],
+    process: SHARED_PROCESS,
+    faqs: [
+      {
+        q: "What kinds of custom carpentry projects can I ask about?",
+        a: "Our project photos show built-in closet shelving and drawers, pantry shelving, an entry bench with cubbies, and cabinetry with a butcher-block counter. If you have a different built-in or storage idea, describe it and we'll talk through whether it's a good fit.",
+      },
+      {
+        q: "Can custom carpentry be part of a larger renovation?",
+        a: "Yes. Built-ins are often planned alongside kitchen, bathroom, or basement projects. Tell us the full picture when you reach out so we can talk through how the pieces fit together.",
+      },
+      {
+        q: "How do I request a custom carpentry estimate?",
+        a: `Use the estimate form on our home page or call ${BUSINESS_PHONE}. Tell us where the project is, what you'd like it to hold or do, and any style ideas. Photos and rough measurements of the space are helpful.`,
+      },
+    ],
+    related: [
+      { key: "kitchen", text: "Cabinetry as part of a larger kitchen project?" },
+      { key: "handyman", text: "Smaller repairs and improvements around the house?" },
+    ],
+    heroImage: PHOTOS.heroHomeWide,
+    featureImage: PHOTOS.cabinetryBench,
+    cardImage: PHOTOS.entryBuiltIn,
+    projectsNote:
+      "Each project had its own scope, so these photos show the finished space rather than a list of everything that was done.",
+  },
+
+  tile: {
+    slug: "tile-installation",
+    path: "/services/tile-installation",
+    title: "Tile Installation",
+    h1: "Tile Installation in Howell, MI",
+    metaTitle: "Tile Installation in Howell, MI | Corridor Customs",
+    metaDescription:
+      "Tile installation in Howell, MI from Corridor Customs for showers and floors. See project photos and request an estimate for your home.",
+    formLabel: "Tile Installation",
+    eyebrow: "Tile Installation",
+    shortDescription:
+      "Shower and floor tile installed with careful preparation, straight lines, and tidy edges.",
+    explanation: {
+      title: "Tile Work That's Done With Care",
+      body: "Tile shows every detail, from the first row to the last cut. Corridor Customs helps homeowners in Howell and the surrounding communities with tile installation for showers and floors, with attention to layout, straight lines, and clean edges.\n\nThe photos on this page show tile work at several stages: shower walls going from cement backer board and waterproofing membrane to finished tile, a bathroom floor laid with large-format tile, a shower with a pebble-tile floor, and a checkerboard tile floor. Tell us about your space and what you have in mind.",
+    },
+    planning: {
+      title: "Planning a Tile Installation",
+      points: [
+        "Where the tile is going: a shower, a bathroom floor, a laundry room, or another room.",
+        "The tile and the pattern: the size, color, and layout you like, from simple rows to patterns such as checkerboard or stacked.",
+        "What's there now: the current walls or floor, and anything you already know about their condition.",
+        "How it fits the room: fixtures, trim, and finishes that will sit next to the tile.",
+        "Timing: whether it's a stand-alone project or part of a larger renovation.",
+      ],
+    },
+    benefits: [
+      {
+        title: "Attention to Detail",
+        description: "Straight tile lines, even spacing, and tidy edges you'll notice every day.",
+      },
+      {
+        title: "Careful Preparation",
+        description:
+          "A solid base matters, from backer board to waterproofing, before any tile goes up.",
+      },
+      {
+        title: "Layouts That Suit the Room",
+        description: "Tile sizes and patterns planned to look right in your space.",
+      },
+    ],
+    process: SHARED_PROCESS,
+    faqs: [
+      {
+        q: "What kinds of tile projects can I ask about?",
+        a: "Our project photos show shower tile, a pebble-tile shower floor, bathroom floor tile, and a checkerboard tile floor. If you have another tile project in mind, tell us about it and we'll talk through what's possible.",
+      },
+      {
+        q: "Can tile installation be part of a bathroom renovation?",
+        a: "Yes. Tile is a big part of many bathroom projects, and it can also be a stand-alone job. Tell us whether you're updating the whole bathroom or just the shower or floor.",
+      },
+      {
+        q: "Do I need to choose my tile before I contact you?",
+        a: "No. You can reach out with ideas and we'll talk through your project. If you've already picked a tile, mention it, along with the area you'd like to cover.",
+      },
+      {
+        q: "How do I request a tile installation estimate?",
+        a: `Use the estimate form on our home page or call ${BUSINESS_PHONE}. Share where the tile is going, the size of the area, and any style ideas. Photos of the space help.`,
+      },
+    ],
+    related: [{ key: "bathroom", text: "Tile is often part of a larger bathroom renovation." }],
+    heroImage: PHOTOS.heroBathroomWide,
+    featureImage: PHOTOS.showerWhiteFixtures,
+    cardImage: PHOTOS.bathShowerTileDone,
+    projectsNote:
+      "Each project had its own scope, so these photos show the tile work and finished spaces rather than a list of everything that was done.",
   },
 
   handyman: {
@@ -290,7 +441,7 @@ const BASE_SERVICES = {
     faqs: [
       {
         q: "Can I request help with a smaller home improvement project?",
-        a: "Yes. Home repairs, maintenance, and smaller improvement projects are part of what we do. Use the form on our home page or call (248) 765-6740 and tell us what you need.",
+        a: `Yes. Home repairs, maintenance, and smaller improvement projects are part of what we do. Use the form on our home page or call ${BUSINESS_PHONE} and tell us what you need.`,
       },
       {
         q: "How do I describe the repairs or improvements I need?",
@@ -300,6 +451,10 @@ const BASE_SERVICES = {
         q: "What kinds of jobs count as handyman work?",
         a: "Home repairs, maintenance, and smaller home improvement projects. If you're not sure whether your project fits, just ask.",
       },
+    ],
+    related: [
+      { key: "carpentry", text: "Built-ins and storage?" },
+      { key: "tile", text: "Shower or floor tile?" },
     ],
     heroImage: PHOTOS.heroHomeWide,
     featureImage: PHOTOS.closetDrawers,

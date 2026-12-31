@@ -36,6 +36,8 @@
         "kitchen": "New cabinets, counters, backsplash tile and lighting, from a refresh to a larger change.",
         "bathroom": "Tile, showers, vanities and fixtures for a bathroom that feels updated.",
         "basement": "Turn an unused basement into a room you'll actually use.",
+        "carpentry": "Built-in storage, shelving and cabinetry that make better use of the rooms you already have.",
+        "tile": "Shower, bathroom and floor tile installed with careful preparation and clean, even lines.",
         "handyman": "Repairs and smaller improvements, on their own or alongside a larger project."
       },
       "projects": ["KIT-02", "KIT-01", "KIT-04", "BATH-03", "BSMT-02", "HOME-05"],
@@ -98,6 +100,8 @@
         "kitchen": "Refresh a kitchen with new cabinets, counters, tile and lighting, with or without changing the layout.",
         "bathroom": "Updated showers, tile, vanities and fixtures for a bathroom that's due for a change.",
         "basement": "Framing, drywall, painting and finishing details that turn an unfinished basement into living space.",
+        "carpentry": "Closet shelving, pantry storage and built-in benches that add organization where your home needs it.",
+        "tile": "Tiled showers and floors to update a bathroom, laundry room or other space.",
         "handyman": "Repairs, trim and punch-list work, alone or alongside a bigger renovation."
       },
       "projects": ["BSMT-02", "KIT-01", "KIT-04", "BATH-01", "BATH-04", "HOME-03"],
@@ -160,6 +164,8 @@
         "kitchen": "Cabinet, counter and backsplash updates to make a kitchen look and work better day to day.",
         "bathroom": "Tiled showers, new vanities and fixtures, and the finishing details that make a bathroom feel new.",
         "basement": "Finish a basement with painted walls, ceiling treatment and flooring so it's ready to use.",
+        "carpentry": "Practical built-ins for closets, entryways and laundry rooms, sized to the space you have.",
+        "tile": "Shower tile and bathroom floor tile for a bathroom that's ready for a fresh look.",
         "handyman": "The repairs and small improvements that pile up, handled on their own or alongside a remodel."
       },
       "projects": ["BATH-01", "BATH-03", "BATH-04", "KIT-02", "BSMT-02", "HOME-03"],
@@ -222,6 +228,8 @@
         "kitchen": "Cabinet, counter and island updates for kitchens that need to keep up with a busy household.",
         "bathroom": "Tile, showers, vanities and fixtures to update primary and guest bathrooms.",
         "basement": "Planning and finishing for basements with more than one purpose, from walls and ceilings to flooring and lighting.",
+        "carpentry": "Built-in shelving, benches and cabinetry to keep a busy household organized.",
+        "tile": "Tile for showers and floors, including layouts such as checkerboard.",
         "handyman": "Built-in shelving, repairs and smaller improvements that help the whole house work better."
       },
       "projects": ["KIT-01", "KIT-03", "BSMT-02", "HOME-04", "HOME-05", "BATH-03"],
@@ -284,6 +292,8 @@
         "kitchen": "Cabinets, counters and tile that update the room and suit the style of your home.",
         "bathroom": "Showers, vanities and tile for a bathroom that needs a fresh look.",
         "basement": "Finish a basement with painted walls, ceiling and flooring to add usable living space.",
+        "carpentry": "Entry benches, closet storage and pantry shelving planned to suit your home's style.",
+        "tile": "Tile work for showers and floors that suits the look of the rest of your home.",
         "handyman": "A practical option for repair lists, built-ins and smaller improvements, including ahead of a larger remodel."
       },
       "projects": ["KIT-02", "KIT-04", "BATH-04", "BSMT-02", "HOME-08", "HOME-05"],

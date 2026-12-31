@@ -1,6 +1,6 @@
 // ───────────────────────────────────────────────────────────────────────────
 // Portfolio projects. One record per real renovation, with every photograph
-// of that project grouped together. The homepage, the four service pages and
+// of that project grouped together. The homepage, the service pages and
 // the /our-work page all read from this single list.
 //
 // To add a project: process its photos (scripts/process-photos.py), add a
@@ -136,7 +136,7 @@ const RAW_PROJECTS: Project[] = [
     ],
     featured: true,
     order: 20,
-    services: ["bathroom"],
+    services: ["bathroom", "tile"],
   },
   {
     id: "BATH-04",
@@ -185,7 +185,7 @@ const RAW_PROJECTS: Project[] = [
     videos: [VIDEOS.showerWalkthrough, VIDEOS.vanityTubInProgress],
     featured: true,
     order: 19,
-    services: ["bathroom"],
+    services: ["bathroom", "tile"],
   },
   {
     id: "BATH-02",
@@ -204,7 +204,7 @@ const RAW_PROJECTS: Project[] = [
     ],
     featured: false,
     order: 23,
-    services: ["bathroom"],
+    services: ["bathroom", "tile"],
   },
 
   {
@@ -250,7 +250,7 @@ const RAW_PROJECTS: Project[] = [
     more: [PHOTOS.closetEntry],
     featured: true,
     order: 40,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-01",
@@ -267,7 +267,7 @@ const RAW_PROJECTS: Project[] = [
     ],
     featured: false,
     order: 41,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-02",
@@ -285,7 +285,7 @@ const RAW_PROJECTS: Project[] = [
     ],
     featured: false,
     order: 42,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-03",
@@ -298,7 +298,7 @@ const RAW_PROJECTS: Project[] = [
     more: [],
     featured: false,
     order: 43,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-05",
@@ -310,7 +310,7 @@ const RAW_PROJECTS: Project[] = [
     more: [],
     featured: false,
     order: 44,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-08",
@@ -323,7 +323,7 @@ const RAW_PROJECTS: Project[] = [
     more: [],
     featured: false,
     order: 45,
-    services: ["handyman"],
+    services: ["carpentry", "handyman"],
   },
   {
     id: "HOME-06",
@@ -335,7 +335,7 @@ const RAW_PROJECTS: Project[] = [
     more: [PHOTOS.tileCheckerHall],
     featured: false,
     order: 46,
-    services: ["handyman"],
+    services: ["tile", "handyman"],
   },
   {
     id: "HOME-07",

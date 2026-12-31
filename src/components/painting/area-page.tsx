@@ -15,8 +15,9 @@ import { WhyChooseUs } from "./why-choose-us";
 // service pages, plus the shared WhyChooseUs and Process sections); the copy comes
 // from src/config/service-area-pages.json and is unique per city.
 export function AreaPage({ area }: { area: AreaPageData }) {
-  const main = SERVICE_LIST.filter((s) => s.key !== "handyman");
-  const handyman = SERVICE_LIST.find((s) => s.key === "handyman");
+  // The first three services are the main cards; the rest are shown as compact cards.
+  const main = SERVICE_LIST.slice(0, 3);
+  const also = SERVICE_LIST.slice(3);
   return (
     <>
       {/* ── Hero ─────────────────────────────────────────────────────── */}
@@ -129,7 +130,7 @@ export function AreaPage({ area }: { area: AreaPageData }) {
           <SectionHeading
             eyebrow="What We Do"
             title={`Remodeling Services for ${area.name} Homeowners`}
-            description="Kitchen, bathroom and basement renovations are our main focus, with handyman services for repairs and smaller projects."
+            description="Kitchen, bathroom and basement renovations are our main focus, with custom carpentry, tile installation and handyman services for built-ins, floors and smaller projects."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-3 lg:gap-8">
             {main.map((service) => (
@@ -151,24 +152,27 @@ export function AreaPage({ area }: { area: AreaPageData }) {
               </a>
             ))}
           </div>
-          {handyman && (
-            <a
-              href={handyman.path}
-              className="group mt-6 flex flex-col gap-3 rounded-2xl border border-border bg-card/70 p-6 transition-colors hover:border-brand/40 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div>
-                <h3 className="font-display text-lg font-semibold tracking-tight text-primary">
-                  Also available: {handyman.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {area.services.handyman}
-                </p>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand">
-                Learn about handyman services
-                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </a>
+          {also.length > 0 && (
+            <div className="mt-6 grid gap-6 sm:grid-cols-3 lg:gap-8">
+              {also.map((service) => (
+                <a
+                  key={service.slug}
+                  href={service.path}
+                  className="group flex flex-col rounded-2xl border border-border bg-card/70 p-6 transition-colors hover:border-brand/40"
+                >
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-primary">
+                    Also available: {service.title}
+                  </h3>
+                  <p className="mt-1 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {area.services[service.key]}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
+                    Learn about {service.title.toLowerCase()}
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                  </span>
+                </a>
+              ))}
+            </div>
           )}
         </div>
       </section>

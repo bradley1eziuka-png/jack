@@ -1,7 +1,7 @@
 import { ArrowRight, Check, ChevronRight, Phone } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import { SERVICE_LIST, type ServiceConfig } from "@/lib/services-data";
+import { SERVICE_LIST, SERVICES, isServiceEnabled, type ServiceConfig } from "@/lib/services-data";
 import { projectsForService } from "@/lib/projects";
 import { FaqList } from "./faq-list";
 import { PhotoImg } from "./photo";
@@ -10,12 +10,13 @@ import { ProjectGrid } from "./project-gallery";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
-// Generates a complete service page from a single ServiceConfig so all four
+// Generates a complete service page from a single ServiceConfig so all
 // service pages share one cohesive layout, voice, and visual system.
 export function ServicePage({ service }: { service: ServiceConfig }) {
-  // Projects for this service only (never one shared gallery across all four pages).
+  // Projects for this service only (never one shared gallery across all pages).
   const projects = projectsForService(service.key);
   const progressions = projects.filter((p) => (p.stages?.length ?? 0) > 1);
+  const related = (service.related ?? []).filter((r) => isServiceEnabled(r.key));
   return (
     <>
       {/* ── Service hero ─────────────────────────────────────────────── */}
@@ -90,6 +91,22 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 <ArrowRight className="size-4" />
               </a>
             </div>
+            {related.length > 0 && (
+              <ul className="mt-6 space-y-1.5 text-sm leading-relaxed text-muted-foreground">
+                {related.map((r) => (
+                  <li key={r.key}>
+                    {r.text}{" "}
+                    <a
+                      href={SERVICES[r.key].path}
+                      className="font-semibold text-brand underline underline-offset-4"
+                    >
+                      See {SERVICES[r.key].title.toLowerCase()}
+                    </a>
+                    .
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div className="overflow-hidden rounded-3xl border border-border shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
             <PhotoImg
@@ -202,7 +219,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             <SectionHeading
               eyebrow="Our Work"
               title="Photos From Our Projects"
-              description="Photographs from Corridor Customs projects. Tap a project to see more photos."
+              description={`Photographs from Corridor Customs projects. Tap a project to see more photos.${service.projectsNote ? ` ${service.projectsNote}` : ""}`}
             />
             <div className="mt-14">
               <ProjectGrid projects={projects} />
@@ -240,7 +257,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       <section className="section-pad bg-background">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading eyebrow="More From Corridor Customs" title="Explore Our Other Services" />
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICE_LIST.filter((s) => s.slug !== service.slug).map((other) => (
               <a
                 key={other.slug}

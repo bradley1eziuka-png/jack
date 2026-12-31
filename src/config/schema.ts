@@ -5,7 +5,14 @@
 // ───────────────────────────────────────────────────────────────────────────
 import { z } from "zod";
 
-export const SERVICE_KEYS = ["kitchen", "bathroom", "basement", "handyman"] as const;
+export const SERVICE_KEYS = [
+  "kitchen",
+  "bathroom",
+  "basement",
+  "carpentry",
+  "tile",
+  "handyman",
+] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 
 const optionalText = z.string().default("");

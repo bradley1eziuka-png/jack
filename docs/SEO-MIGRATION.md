@@ -2,6 +2,15 @@
 
 Audit date: 2026-12-29. Audit and planning only. **Nothing was changed**: no DNS, no domain or indexing configuration, no redirects, no business information, no code.
 
+**Update 2026-12-30 (owner responses).** The owner confirmed the phone number **(248) 765-6740**, business hours **Monday to Friday, 8:00 AM to 5:00 PM**, and that Corridor Customs wants to offer **custom carpentry** and **tile installation** within an overall remodeling and home improvement focus. Howell, MI stays the primary location. As a result:
+
+- The new site now has two dedicated pages, `/services/custom-carpentry` and `/services/tile-installation` (section 2). The new-site sitemap lists 14 URLs.
+- The legacy Tile Installation page now has a direct replacement (redirect row 6, section 5).
+- The phone and hours rows in section 4 are resolved, and the "provisional" label was removed from the project documentation.
+- The legacy phone number **(248) 985-8381** is **not** carried over. Whether that number should forward, stay listed anywhere, or be retired is an open question (section 4).
+- **Still pending owner disposition:** Custom Home Building, Commercial Construction (and its gallery) and the truncated "Gener" page. Custom home building is **not** treated as equivalent to custom carpentry. Basement Finishing and Remodeling Services also remain open (section 3).
+- No redirects, DNS, indexing or form changes have been made.
+
 How to read this document:
 
 - **VERIFIED** = observed directly (HTTP requests, DNS queries, WHOIS, the repository, or local builds).
@@ -21,21 +30,21 @@ Preserved legacy data lives in [`docs/legacy-site/`](legacy-site/): the verbatim
 
 **sitemap.xml**: 13 URLs, all `lastmod 2026-11-02`, `changefreq weekly`, `priority 1.0`. The full file is saved. The link crawl (navigation, footer, body and probes for common paths) found **no internal page outside the sitemap**, and every sitemap URL returns 200.
 
-| # | Legacy URL | Status | Title | Meta description (start) | H1 | Canonical |
-|---|---|---|---|---|---|---|
-| 1 | `/` | 200 | Construction & Remodeling \| Royal Oak, MI \| Corridor Customs, LLC | We at Corridor Customs, LLC provide quality construction and remodeling in Royal Oak, MI and nearby communities. | Corridor Customs, LLC | self |
-| 2 | `/services/custom-home-building/` | 200 | Custom Home Building \| Royal Oak, MI \| Corridor Customs, LLC | experience the home of your dreams with our Custom Home Building service. | Custom Home Building in Royal Oak, MI | self |
-| 3 | `/services/commercial-construction/` | 200 | Commercial Construction \| Royal Oak, MI \| … | Our Commercial Construction service specializes in transforming spaces for businesses… | Commercial Construction in Royal Oak, MI | self |
-| 4 | `/services/remodeling-services/` | 200 | Remodeling Services \| Royal Oak, MI \| … | Transform your home with our expert Remodeling Services… | Remodeling Services in Royal Oak, MI | self |
-| 5 | `/services/kitchen-and-bathroom-renovations/` | 200 | Kitchen and Bathroom Renovations \| Royal Oak, MI \| … | Transform your home with our expert kitchen and bathroom renovations… | Kitchen and Bathroom Renovations in Royal Oak, MI | self |
-| 6 | `/services/basement-renovation/` | 200 | Basement Renovation \| Royal Oak, MI \| … | Transform your basement into a functional living space… | Basement Renovation in Royal Oak, MI | self |
-| 7 | `/services/basement-finishing/` | 200 | Basement Finishing \| Royal Oak, MI \| … | Transform your basement into a functional, beautiful space with our expert finishing services. | Basement Finishing in Royal Oak, MI | self |
-| 8 | `/services/tile-installation/` | 200 | Tile Installation \| Royal Oak, MI \| … | Enhance your home's beauty and functionality with our expert tile installation service… | Tile Installation in Royal Oak, MI | self |
-| 9 | `/services/gener/` | 200 | Gener \| Royal Oak, MI \| Corridor Customs, LLC | Gener by Corridor Customs, LLC. Contact us today. | Gener in Royal Oak, MI | self |
-| 10 | `/galleries/commercial-builds/` | 200 | Commercial Builds photos \| Royal Oak, MI \| … | A collection of commercial builds photos to showcase our best work… | Commercial Builds photos in Royal Oak, MI | self |
-| 11 | `/galleries/kitchen-and-bath/` | 200 | Kitchen and Bath photos \| Royal Oak, MI \| … | A collection of kitchen and bath photos… | Kitchen and Bath photos in Royal Oak, MI | self |
-| 12 | `/galleries/residential-projects/` | 200 | Residential Projects photos \| Royal Oak, MI \| … | A collection of residential projects photos… | Residential Projects photos in Royal Oak, MI | self |
-| 13 | `/reviews/` | 200 | Corridor Customs, LLC Reviews | Read reviews from our customers to see why Corridor Customs, LLC is the best Construction & Remodeling Company in **None, None**! | Corridor Customs, LLC customer reviews | self |
+| #   | Legacy URL                                    | Status | Title                                                               | Meta description (start)                                                                                                          | H1                                                | Canonical |
+| --- | --------------------------------------------- | ------ | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | --------- |
+| 1   | `/`                                           | 200    | Construction & Remodeling \| Royal Oak, MI \| Corridor Customs, LLC | We at Corridor Customs, LLC provide quality construction and remodeling in Royal Oak, MI and nearby communities.                  | Corridor Customs, LLC                             | self      |
+| 2   | `/services/custom-home-building/`             | 200    | Custom Home Building \| Royal Oak, MI \| Corridor Customs, LLC      | experience the home of your dreams with our Custom Home Building service.                                                         | Custom Home Building in Royal Oak, MI             | self      |
+| 3   | `/services/commercial-construction/`          | 200    | Commercial Construction \| Royal Oak, MI \| …                       | Our Commercial Construction service specializes in transforming spaces for businesses…                                            | Commercial Construction in Royal Oak, MI          | self      |
+| 4   | `/services/remodeling-services/`              | 200    | Remodeling Services \| Royal Oak, MI \| …                           | Transform your home with our expert Remodeling Services…                                                                          | Remodeling Services in Royal Oak, MI              | self      |
+| 5   | `/services/kitchen-and-bathroom-renovations/` | 200    | Kitchen and Bathroom Renovations \| Royal Oak, MI \| …              | Transform your home with our expert kitchen and bathroom renovations…                                                             | Kitchen and Bathroom Renovations in Royal Oak, MI | self      |
+| 6   | `/services/basement-renovation/`              | 200    | Basement Renovation \| Royal Oak, MI \| …                           | Transform your basement into a functional living space…                                                                           | Basement Renovation in Royal Oak, MI              | self      |
+| 7   | `/services/basement-finishing/`               | 200    | Basement Finishing \| Royal Oak, MI \| …                            | Transform your basement into a functional, beautiful space with our expert finishing services.                                    | Basement Finishing in Royal Oak, MI               | self      |
+| 8   | `/services/tile-installation/`                | 200    | Tile Installation \| Royal Oak, MI \| …                             | Enhance your home's beauty and functionality with our expert tile installation service…                                           | Tile Installation in Royal Oak, MI                | self      |
+| 9   | `/services/gener/`                            | 200    | Gener \| Royal Oak, MI \| Corridor Customs, LLC                     | Gener by Corridor Customs, LLC. Contact us today.                                                                                 | Gener in Royal Oak, MI                            | self      |
+| 10  | `/galleries/commercial-builds/`               | 200    | Commercial Builds photos \| Royal Oak, MI \| …                      | A collection of commercial builds photos to showcase our best work…                                                               | Commercial Builds photos in Royal Oak, MI         | self      |
+| 11  | `/galleries/kitchen-and-bath/`                | 200    | Kitchen and Bath photos \| Royal Oak, MI \| …                       | A collection of kitchen and bath photos…                                                                                          | Kitchen and Bath photos in Royal Oak, MI          | self      |
+| 12  | `/galleries/residential-projects/`            | 200    | Residential Projects photos \| Royal Oak, MI \| …                   | A collection of residential projects photos…                                                                                      | Residential Projects photos in Royal Oak, MI      | self      |
+| 13  | `/reviews/`                                   | 200    | Corridor Customs, LLC Reviews                                       | Read reviews from our customers to see why Corridor Customs, LLC is the best Construction & Remodeling Company in **None, None**! | Corridor Customs, LLC customer reviews            | self      |
 
 Full titles, descriptions, heading outlines, links and text are in `docs/legacy-site/pages/*.md`.
 
@@ -50,78 +59,81 @@ Full titles, descriptions, heading outlines, links and text are in `docs/legacy-
 - Legacy hostnames: `http://www` → `http://apex` (301) → `https://apex` (308) is a two-hop chain. `https://www` → `https://apex` is 301. The apex is canonical everywhere, and the new site should keep the apex as canonical.
 - Query strings are ignored (200). Tracking parameters do not create new URLs because the canonical is self-referencing.
 
-**Indexing status: NOT VERIFIED.** I have no Search Console access, and sitemap inclusion is not evidence of indexing. The legacy site is fully crawlable (no noindex, open robots), so it is *probably* indexed, but that is an assumption. WHOIS lists the domain's creation date as 2026-10-29 and the sitemap `lastmod` is 2026-11-02, which hints that the site is young and accrued equity may be small. That is also an inference. Real numbers must come from Search Console (see section 9).
+**Indexing status: NOT VERIFIED.** I have no Search Console access, and sitemap inclusion is not evidence of indexing. The legacy site is fully crawlable (no noindex, open robots), so it is _probably_ indexed, but that is an assumption. WHOIS lists the domain's creation date as 2026-10-29 and the sitemap `lastmod` is 2026-11-02, which hints that the site is young and accrued equity may be small. That is also an inference. Real numbers must come from Search Console (see section 9).
 
 ## 2. New site routes (VERIFIED from the repository and a local build)
 
-| Route | Notes |
-|---|---|
-| `/` | Home Remodeling in Howell, MI |
-| `/services/kitchen-renovations` | |
-| `/services/bathroom-renovations` | |
-| `/services/basement-renovations` | The page deliberately does not target "basement finishing" until the owner confirms it (see `SEO-NOTES.md`) |
-| `/services/handyman-services` | |
-| `/service-areas` | Overview |
-| `/service-areas/royal-oak-mi`, `madison-heights-mi`, `oak-park-mi`, `canton-mi`, `milford-mi` | |
-| `/our-work` | Portfolio with category filters (filters are not separate URLs) |
-| `/sitemap.xml` | Only generated when indexing is enabled |
-| `/robots.txt` | Currently Disallow-all |
+| Route                                                                                         | Notes                                                                                                       |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/`                                                                                           | Home Remodeling in Howell, MI                                                                               |
+| `/services/kitchen-renovations`                                                               |                                                                                                             |
+| `/services/bathroom-renovations`                                                              |                                                                                                             |
+| `/services/basement-renovations`                                                              | The page deliberately does not target "basement finishing" until the owner confirms it (see `SEO-NOTES.md`) |
+| `/services/custom-carpentry`                                                                  | New 2026-12-30. Built-ins, shelving, benches, cabinetry. No legacy source page                              |
+| `/services/tile-installation`                                                                 | New 2026-12-30. Direct replacement for the legacy tile page                                                 |
+| `/services/handyman-services`                                                                 |                                                                                                             |
+| `/service-areas`                                                                              | Overview                                                                                                    |
+| `/service-areas/royal-oak-mi`, `madison-heights-mi`, `oak-park-mi`, `canton-mi`, `milford-mi` |                                                                                                             |
+| `/our-work`                                                                                   | Portfolio with category filters (filters are not separate URLs)                                             |
+| `/sitemap.xml`                                                                                | Only generated when indexing is enabled (14 URLs when generated)                                            |
+| `/robots.txt`                                                                                 | Currently Disallow-all                                                                                      |
 
 Everything else returns a real 404. There is **no** privacy, terms, reviews, about or contact page (the estimate form is the contact section of `/`).
 
 ## 3. Old vs new: service and content comparison
 
-| Legacy service | New site equivalent | Assessment |
-|---|---|---|
-| Kitchen and Bathroom Renovations | Kitchen Renovations and Bathroom Renovations (two pages) | Direct replacement, split into two |
-| Basement Renovation | Basement Renovations | Direct replacement |
-| Basement Finishing | Basement Renovations (no "finishing" wording by design) | Consolidated. **OWNER**: is finishing offered? |
-| Remodeling Services | None dedicated; the home page is a whole-home remodeling overview | Consolidated or gone. **OWNER** |
-| Tile Installation | None dedicated; tile appears inside bathroom and kitchen work | **OWNER**: offered as a standalone service? |
-| Custom Home Building | **None** | Missing. **OWNER**: still offered? |
-| Commercial Construction | **None** (commercial projects are reserved and unpublished) | Missing. **OWNER** |
-| "Gener" | **None** | Incomplete or truncated on the legacy site. **OWNER**: what was it? (This is only a guess, but "General Contracting"/"General Construction" fits.) |
-| Galleries (3) | `/our-work` | Replaced by one portfolio |
-| Reviews page | None (reviews hidden; no real testimonials are configured) | The legacy page is empty, so nothing is lost. A Google review link and a Facebook reviews link exist on the legacy home page. |
-| — | Handyman Services | New service, not on the legacy site |
-| — | Five city pages and a service-area overview | New |
+| Legacy service                                                                                     | New site equivalent                                                   | Assessment                                                                                                                                                                    |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Kitchen and Bathroom Renovations                                                                   | Kitchen Renovations and Bathroom Renovations (two pages)              | Direct replacement, split into two                                                                                                                                            |
+| Basement Renovation                                                                                | Basement Renovations                                                  | Direct replacement                                                                                                                                                            |
+| Basement Finishing                                                                                 | Basement Renovations (no "finishing" wording by design)               | Consolidated. **OWNER**: is finishing offered?                                                                                                                                |
+| Remodeling Services                                                                                | None dedicated; the home page is a whole-home remodeling overview     | Consolidated or gone. **OWNER**                                                                                                                                               |
+| Tile Installation                                                                                  | **Tile Installation** (`/services/tile-installation`, new 2026-12-30) | Direct replacement. Owner confirmed it is offered.                                                                                                                            |
+| Custom carpentry (the legacy FAQ and JSON-LD mention "custom cabinetry" but no legacy page exists) | **Custom Carpentry** (`/services/custom-carpentry`, new 2026-12-30)   | New page, no legacy URL to redirect. Not equivalent to Custom Home Building.                                                                                                  |
+| Custom Home Building                                                                               | **None** (not the same as Custom Carpentry)                           | Missing. **OWNER**: still offered? Pending final disposition.                                                                                                                 |
+| Commercial Construction                                                                            | **None** (commercial projects are reserved and unpublished)           | Missing. Pending final disposition. **OWNER**                                                                                                                                 |
+| "Gener"                                                                                            | **None**                                                              | Pending final disposition. Incomplete or truncated on the legacy site. **OWNER**: what was it? (This is only a guess, but "General Contracting"/"General Construction" fits.) |
+| Galleries (3)                                                                                      | `/our-work`                                                           | Replaced by one portfolio                                                                                                                                                     |
+| Reviews page                                                                                       | None (reviews hidden; no real testimonials are configured)            | The legacy page is empty, so nothing is lost. A Google review link and a Facebook reviews link exist on the legacy home page.                                                 |
+| —                                                                                                  | Handyman Services                                                     | New service, not on the legacy site                                                                                                                                           |
+| —                                                                                                  | Five city pages and a service-area overview                           | New                                                                                                                                                                           |
 
-**Content and keywords that would be lost** (ASSUMPTION about ranking value, VERIFIED about presence): "construction", "custom home building", "commercial construction", "tile installation", "basement finishing", "remodeling services", "free quote/estimate", "insured", "locally owned", and the "Royal Oak, MI" title and H1 pattern on every legacy page (the new primary geography is Howell; Royal Oak survives as a city page). The legacy FAQ and JSON-LD also claim home additions, custom cabinetry, decks and patios, and energy-efficient building, and free estimates. None of these are claimed on the new site. All need owner confirmation before reuse.
+**Content and keywords that would be lost** (ASSUMPTION about ranking value, VERIFIED about presence): "construction", "custom home building", "commercial construction", "basement finishing", "remodeling services", "free quote/estimate", "insured", "locally owned", and the "Royal Oak, MI" title and H1 pattern on every legacy page (the new primary geography is Howell; Royal Oak survives as a city page). The legacy FAQ and JSON-LD also claim home additions, custom cabinetry, decks and patios, and energy-efficient building, and free estimates. None of these are claimed on the new site. All need owner confirmation before reuse. "Tile installation" is no longer lost: it now has its own page.
 
 ## 4. Business information audit
 
-| Item | Legacy site (VERIFIED) | New site (VERIFIED, `src/config/site.config.json`) | Status |
-|---|---|---|---|
-| Name | Corridor Customs, LLC | Corridor Customs / Corridor Customs LLC (no comma) | Minor wording difference; pick one legal-name form |
-| Phone | **(248) 985-8381** (`+12489858381`) | **(248) 765-6740** (`LAUNCH-NOTES.md` calls it *provisional*) | **MISMATCH. OWNER.** ASSUMPTION: the legacy number may be a number tied to the Topline Pro builder or its texting service. Confirm who owns it and whether it will keep working after cutover. |
-| Email | jackcorridor23@gmail.com | jackcorridor23@gmail.com | Match |
-| Location | Royal Oak, MI | Howell, MI (no street address on either site) | **MISMATCH. OWNER.** NAP (name, address, phone) consistency with the Google Business Profile matters. I could not inspect the profile. |
-| Hours | Mon to Fri 9:00 AM to 5:00 PM (Saturday and Sunday listed with no hours) | Mon to Fri 8:00 AM to 5:00 PM | **MISMATCH. OWNER** |
-| "Insured" | Shown on the home page and in structured data | Not claimed | OWNER confirmation required before adding |
-| "Local Owned" | Shown | Not claimed | OWNER |
-| Free quote / estimate | Claimed in buttons and FAQ | Not claimed | OWNER |
-| Social | Facebook (page id 651739611353238); Google Maps CID `ChIJJz_YYiisKKoRWDeAaFDwmkI` | None configured; the structured data `sameAs` is empty | OWNER to supply the verified URLs |
-| Legal pages | Privacy and terms are hosted by Topline Pro (external) | None; `legal.*Path` is empty | **Gap**, especially if SMS follow-up is planned |
-| Lead capture | Topline Pro "text us" form and click-to-call, with SMS consent text | Estimate form with provider `demo`: **not connected**; the visitor sees "We Couldn't Send Your Request" | **BLOCKER** (section 8) |
-| Analytics | GTM container GTM-WV8JG5KQ | None | OWNER decision |
+| Item                  | Legacy site (VERIFIED)                                                            | New site (VERIFIED, `src/config/site.config.json`)                                                      | Status                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Name                  | Corridor Customs, LLC                                                             | Corridor Customs / Corridor Customs LLC (no comma)                                                      | Minor wording difference; pick one legal-name form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Phone                 | **(248) 985-8381** (`+12489858381`)                                               | **(248) 765-6740**                                                                                      | **RESOLVED 2026-12-30: the owner confirmed (248) 765-6740.** It is consistent in the config, header, footer, telephone links, structured data, estimate form fallback message and every page checked. **Still open (OWNER):** what happens to the legacy number (248) 985-8381, which is on the legacy site, in its structured data and possibly on the Google Business Profile and other listings. ASSUMPTION: it may be tied to the Topline Pro builder or its texting service. Update the profile and listings to the confirmed number. |
+| Email                 | jackcorridor23@gmail.com                                                          | jackcorridor23@gmail.com                                                                                | Match                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Location              | Royal Oak, MI                                                                     | Howell, MI (no street address on either site)                                                           | **DECIDED: Howell, MI stays the primary location** (owner onboarding information). Royal Oak remains a service area with its own page. The legacy site's Royal Oak title pattern and the Google Business Profile should be reconciled. NAP (name, address, phone) consistency with the Google Business Profile matters. I could not inspect the profile.                                                                                                                                                                                   |
+| Hours                 | Mon to Fri 9:00 AM to 5:00 PM (Saturday and Sunday listed with no hours)          | Mon to Fri 8:00 AM to 5:00 PM                                                                           | **RESOLVED 2026-12-30: the owner confirmed Mon to Fri 8 AM to 5 PM.** Matches the footer and structured data. Update the Google Business Profile to match.                                                                                                                                                                                                                                                                                                                                                                                 |
+| "Insured"             | Shown on the home page and in structured data                                     | Not claimed                                                                                             | OWNER confirmation required before adding                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| "Local Owned"         | Shown                                                                             | Not claimed                                                                                             | OWNER                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Free quote / estimate | Claimed in buttons and FAQ                                                        | Not claimed                                                                                             | OWNER                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Social                | Facebook (page id 651739611353238); Google Maps CID `ChIJJz_YYiisKKoRWDeAaFDwmkI` | None configured; the structured data `sameAs` is empty                                                  | OWNER to supply the verified URLs                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Legal pages           | Privacy and terms are hosted by Topline Pro (external)                            | None; `legal.*Path` is empty                                                                            | **Gap**, especially if SMS follow-up is planned                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Lead capture          | Topline Pro "text us" form and click-to-call, with SMS consent text               | Estimate form with provider `demo`: **not connected**; the visitor sees "We Couldn't Send Your Request" | **BLOCKER** (section 8)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Analytics             | GTM container GTM-WV8JG5KQ                                                        | None                                                                                                    | OWNER decision                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 ### Service areas
 
-| Community | Legacy (14) | New (12) |
-|---|---|---|
-| Royal Oak | ✓ (home base) | ✓ with its own page |
-| Canton | ✓ | ✓ with its own page |
-| Howell | ✓ | Home base (primary location) |
-| South Lyon, Brighton, Fenton | ✓ | ✓ |
-| Detroit | ✓ | **Missing** |
-| Warren | ✓ | **Missing** |
-| Sterling Heights | ✓ | **Missing** |
-| Charter Township of Clinton | ✓ | **Missing** |
-| Dearborn | ✓ | **Missing** |
-| Livonia | ✓ | **Missing** |
-| Troy | ✓ | **Missing** |
-| Pinckney | ✓ | **Missing** |
-| Holly, Ann Arbor, Plymouth, Dexter, Madison Heights, Oak Park, Milford | not listed | ✓ (Madison Heights, Oak Park, Milford also have pages) |
+| Community                                                              | Legacy (14)   | New (12)                                               |
+| ---------------------------------------------------------------------- | ------------- | ------------------------------------------------------ |
+| Royal Oak                                                              | ✓ (home base) | ✓ with its own page                                    |
+| Canton                                                                 | ✓             | ✓ with its own page                                    |
+| Howell                                                                 | ✓             | Home base (primary location)                           |
+| South Lyon, Brighton, Fenton                                           | ✓             | ✓                                                      |
+| Detroit                                                                | ✓             | **Missing**                                            |
+| Warren                                                                 | ✓             | **Missing**                                            |
+| Sterling Heights                                                       | ✓             | **Missing**                                            |
+| Charter Township of Clinton                                            | ✓             | **Missing**                                            |
+| Dearborn                                                               | ✓             | **Missing**                                            |
+| Livonia                                                                | ✓             | **Missing**                                            |
+| Troy                                                                   | ✓             | **Missing**                                            |
+| Pinckney                                                               | ✓             | **Missing**                                            |
+| Holly, Ann Arbor, Plymouth, Dexter, Madison Heights, Oak Park, Milford | not listed    | ✓ (Madison Heights, Oak Park, Milford also have pages) |
 
 Eight legacy communities, mostly in the metro-Detroit side, are absent from the new site. They have **not** been added. **OWNER**: confirm which are real service areas. The legacy list appears to be a template-style list, and the two sites imply different service territories (Royal Oak-based and metro Detroit versus Howell-based and Livingston/Oakland/Washtenaw/Wayne).
 
@@ -139,26 +151,43 @@ Eight legacy communities, mostly in the metro-Detroit side, are absent from the 
 
 ### Mapping table
 
-| # | Legacy URL | Proposed destination | Status | Reason | Confidence | Owner confirmation? |
-|---|---|---|---|---|---|---|
-| 1 | `/` | `/` | none (200) | Homepage URL preserved | High | No |
-| 2 | `/index.html` | `/` | 301 | Duplicate of home | High | No |
-| 3 | `/services/basement-renovation/` | `/services/basement-renovations` | 301 | Same service, near-identical name | High | No |
-| 4 | `/services/kitchen-and-bathroom-renovations/` | `/services/kitchen-renovations` | 301 | One legacy page split into two on the new site. Kitchen is first in the old name. (Bathroom is the alternative.) | Medium | Optional (bathroom is the alternative) |
-| 5 | `/services/basement-finishing/` | `/services/basement-renovations` | 301 | Closest topical match; the new page does not claim "finishing" | Medium | **Yes** (is finishing offered?) |
-| 6 | `/services/tile-installation/` | `/services/bathroom-renovations` | 301 | Tile work is shown there, but there is no standalone tile page. The match is partial. | Low–Medium | **Yes**. If tile is not offered standalone, use 410 instead. |
-| 7 | `/services/remodeling-services/` | `/` | 301 | Generic remodeling intent. The homepage is the whole-home remodeling overview and there is no better page. | Medium–Low | **Yes** |
-| 8 | `/galleries/kitchen-and-bath/` | `/our-work` | 301 | Portfolio replaces galleries | Medium–High | No |
-| 9 | `/galleries/residential-projects/` | `/our-work` | 301 | Same | Medium–High | No |
-| 10 | `/contact/` | `/` (optionally `/#estimate`) | 301 | The legacy site already sent this to `/#contact`. The estimate form is on the home page. | Medium–High | No |
-| 11 | `/reviews/` | `/` | 301 | Page is empty ("No review links configured"). It is a brand-navigational page and the home page is the closest. | Low | **Yes** (alternatively return 410 until a real reviews page exists) |
-| 12 | `/services/custom-home-building/` | none | **410** (or 404) | No equivalent; do not redirect to an unrelated page | n/a | **Yes** (is it still offered?) |
-| 13 | `/services/commercial-construction/` | none | **410** (or 404) | No equivalent; commercial work is not published | n/a | **Yes** |
-| 14 | `/galleries/commercial-builds/` | none | **410** (or 404) | No equivalent | n/a | **Yes** |
-| 15 | `/services/gener/` | none | **410** (or 404) | Truncated, near-empty page | n/a | **Yes** (what was "Gener"?) |
-| 16 | `/sitemap` | `/sitemap.xml` | 301 | Legacy convenience redirect (optional) | High | No |
-| 17 | Non-slash variants of 3 to 15 | same as the slash rule | same | The legacy site returned 404 for these, so there is no equity. Handle them only if the platform matches both forms. | n/a | No |
-| 18 | Any other path | default 404 | 404 | Real 404 page already exists | n/a | No |
+| #   | Legacy URL                                    | Proposed destination             | Status           | Reason                                                                                                                                                                     | Confidence  | Owner confirmation?                                                 |
+| --- | --------------------------------------------- | -------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------- |
+| 1   | `/`                                           | `/`                              | none (200)       | Homepage URL preserved                                                                                                                                                     | High        | No                                                                  |
+| 2   | `/index.html`                                 | `/`                              | 301              | Duplicate of home                                                                                                                                                          | High        | No                                                                  |
+| 3   | `/services/basement-renovation/`              | `/services/basement-renovations` | 301              | Same service, near-identical name                                                                                                                                          | High        | No                                                                  |
+| 4   | `/services/kitchen-and-bathroom-renovations/` | `/services/kitchen-renovations`  | 301              | One legacy page split into two on the new site. Kitchen is first in the old name. (Bathroom is the alternative.)                                                           | Medium      | Optional (bathroom is the alternative)                              |
+| 5   | `/services/basement-finishing/`               | `/services/basement-renovations` | 301              | Closest topical match; the new page does not claim "finishing"                                                                                                             | Medium      | **Yes** (is finishing offered?)                                     |
+| 6   | `/services/tile-installation/`                | `/services/tile-installation`    | 301              | Direct replacement: same service, now with its own page (owner confirmed tile installation is offered). **Updated 2026-12-30** (was a partial match to the bathroom page). | High        | No                                                                  |
+| 7   | `/services/remodeling-services/`              | `/`                              | 301              | Generic remodeling intent. The homepage is the whole-home remodeling overview and there is no better page.                                                                 | Medium–Low  | **Yes**                                                             |
+| 8   | `/galleries/kitchen-and-bath/`                | `/our-work`                      | 301              | Portfolio replaces galleries                                                                                                                                               | Medium–High | No                                                                  |
+| 9   | `/galleries/residential-projects/`            | `/our-work`                      | 301              | Same                                                                                                                                                                       | Medium–High | No                                                                  |
+| 10  | `/contact/`                                   | `/` (optionally `/#estimate`)    | 301              | The legacy site already sent this to `/#contact`. The estimate form is on the home page.                                                                                   | Medium–High | No                                                                  |
+| 11  | `/reviews/`                                   | `/`                              | 301              | Page is empty ("No review links configured"). It is a brand-navigational page and the home page is the closest.                                                            | Low         | **Yes** (alternatively return 410 until a real reviews page exists) |
+| 12  | `/services/custom-home-building/`             | none                             | **410** (or 404) | No equivalent; do not redirect to an unrelated page                                                                                                                        | n/a         | **Yes** (is it still offered?)                                      |
+| 13  | `/services/commercial-construction/`          | none                             | **410** (or 404) | No equivalent; commercial work is not published                                                                                                                            | n/a         | **Yes**                                                             |
+| 14  | `/galleries/commercial-builds/`               | none                             | **410** (or 404) | No equivalent                                                                                                                                                              | n/a         | **Yes**                                                             |
+| 15  | `/services/gener/`                            | none                             | **410** (or 404) | Truncated, near-empty page                                                                                                                                                 | n/a         | **Yes** (what was "Gener"?)                                         |
+| 16  | `/sitemap`                                    | `/sitemap.xml`                   | 301              | Legacy convenience redirect (optional)                                                                                                                                     | High        | No                                                                  |
+| 17  | Non-slash variants of 3 to 15                 | same as the slash rule           | same             | The legacy site returned 404 for these, so there is no equity. Handle them only if the platform matches both forms.                                                        | n/a         | No                                                                  |
+| 18  | Any other path                                | default 404                      | 404              | Real 404 page already exists                                                                                                                                               | n/a         | No                                                                  |
+
+### Updated recommendations after the 2026-12-30 owner responses
+
+| Legacy page                                                           | Recommendation                                                            | Change from the earlier proposal                                                                                                                    |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/services/tile-installation/`                                        | 301 to `/services/tile-installation`                                      | **Changed** from the bathroom page to a direct replacement                                                                                          |
+| `/services/kitchen-and-bathroom-renovations/`                         | 301 to `/services/kitchen-renovations` (bathroom page is the alternative) | Unchanged. Tile and carpentry are not better matches                                                                                                |
+| `/services/basement-renovation/`                                      | 301 to `/services/basement-renovations`                                   | Unchanged                                                                                                                                           |
+| `/services/basement-finishing/`                                       | 301 to `/services/basement-renovations`, after owner confirmation         | Unchanged                                                                                                                                           |
+| `/services/remodeling-services/`                                      | 301 to `/` after owner confirmation                                       | Unchanged                                                                                                                                           |
+| `/galleries/kitchen-and-bath/`, `/galleries/residential-projects/`    | 301 to `/our-work`                                                        | Unchanged. The portfolio filters (Bathrooms, Custom Carpentry, Tile Installation) are not separate URLs, so do not redirect to a filter             |
+| `/contact/`, `/index.html`, `/sitemap`                                | As in the table                                                           | Unchanged                                                                                                                                           |
+| `/services/custom-home-building/`                                     | **Pending.** Default 410 or 404                                           | **Not** redirected to custom carpentry: building a home is a different service. Redirect only if the owner confirms it is offered and a page exists |
+| `/services/commercial-construction/`, `/galleries/commercial-builds/` | **Pending.** Default 410 or 404                                           | Unchanged                                                                                                                                           |
+| `/services/gener/`                                                    | **Pending.** Default 410 or 404                                           | Unchanged. If the owner says it meant "General Contracting", decide then whether to add a page or retire it                                         |
+| `/reviews/`                                                           | 301 to `/` (low confidence) or 410                                        | Unchanged                                                                                                                                           |
+| `/services/custom-carpentry`, `/services/handyman-services`           | No legacy source                                                          | New pages. Do not point unrelated legacy URLs at them                                                                                               |
 
 If the owner confirms a service is still offered, a dedicated page can be created later and the rule re-pointed. **Do not** create thin pages only to receive redirects.
 
@@ -170,14 +199,14 @@ Findings come from the repository and a local simulation: a scratch copy built w
 
 1. `src/config/site.config.json` → `seo.siteUrl` = `https://corridorcustomsllc.com` (apex, no trailing slash, matching the legacy canonical host) and `seo.allowIndexing` = `true`. **APPROVAL.**
 2. `googleSiteVerification`: leave empty if the existing DNS TXT verification is kept. The legacy pages carry no meta tag, so the DNS TXT record is the only verification method evident in the data.
-3. Rebuild. The build then writes `public/sitemap.xml` (12 URLs) and an Allow robots.txt that points to it.
+3. Rebuild. The build then writes `public/sitemap.xml` (14 URLs) and an Allow robots.txt that points to it.
 
 **VERIFIED in the simulation:**
 
 - Every page has a self-referencing canonical on the production host, and `og:url` equals it.
 - `og:image` is absolute.
 - There is no robots meta tag.
-- The robots.txt is `Allow: /` plus the Sitemap line, and the sitemap lists 12 URLs.
+- The robots.txt is `Allow: /` plus the Sitemap line, and the sitemap lists 14 URLs.
 - `HomeAndConstructionBusiness` is emitted once, with absolute `url`, `image` and `logo`, and `WebSite` is also present. It is the same schema type as the legacy site, which is good for continuity.
 - The service and city pages carry `Service` and `BreadcrumbList` with absolute URLs, and there is no duplicate `LocalBusiness`.
 - With the current config (staging): `noindex, nofollow`, Disallow-all robots.txt, no sitemap, no canonicals.
@@ -204,20 +233,20 @@ Findings come from the repository and a local simulation: a scratch copy built w
 **Blockers (must be resolved before DNS cutover):**
 
 1. **Lead delivery is not connected.** The form provider is `demo`, so the estimate form cannot deliver a lead. The legacy site's text-us and call buttons and its form go through Topline Pro. Switching DNS removes that channel. Connect and test a real provider (Formspree or a webhook) first. APPROVAL (config).
-2. **Phone number.** Confirm the public number ((248) 985-8381 vs (248) 765-6740) and whether the legacy number survives the move.
-3. **Location and NAP.** Royal Oak (legacy) vs Howell (new). Align with the Google Business Profile.
-4. **Service decisions** for Custom Home Building, Commercial Construction, Remodeling Services, Tile Installation, Basement Finishing and "Gener", which decide rows 5 to 7 and 11 to 15 of the redirect table.
+2. ~~Phone number~~ **Resolved:** (248) 765-6740 confirmed. Remaining: decide what happens to the legacy number (248) 985-8381 and update listings.
+3. **NAP alignment.** Howell is the primary location. Align the Google Business Profile (name, service area, phone, hours) with the website.
+4. **Service decisions** for Custom Home Building, Commercial Construction (and its gallery), the truncated "Gener" page, Remodeling Services and Basement Finishing, which decide rows 5, 7 and 11 to 15 of the redirect table (the Tile Installation question is resolved).
 5. **DNS control.** Confirm the registrar and where DNS lives (Cloudflare vs Namecheap).
 6. **Approve the production config change** and a **host-aware indexing guard** for previews.
 7. **Redirect implementation** (not started; the table above is the proposal).
 
-**Should be decided (not blocking):** hours (8 or 9 AM), "insured / locally owned / free estimate" claims, service-area additions (8 missing communities), Facebook and Google profile URLs for `sameAs`, privacy and terms pages (needed if SMS follow-up is planned), analytics (GTM or other), a real reviews presence, whether to make the trailing-slash redirect permanent.
+**Should be decided (not blocking):** "insured / locally owned / free estimate" claims, service-area additions (8 missing communities), Facebook and Google profile URLs for `sameAs`, privacy and terms pages (needed if SMS follow-up is planned), analytics (GTM or other), a real reviews presence, whether to make the trailing-slash redirect permanent.
 
 ## 9. Migration launch checklist
 
 **Before cutover**
 
-- [ ] Export Search Console data for any existing property (Performance by page and query, Pages indexing report, Links). Do this *before* anything changes. Also record Google Business Profile details (name, address, phone, website, hours, categories, services).
+- [ ] Export Search Console data for any existing property (Performance by page and query, Pages indexing report, Links). Do this _before_ anything changes. Also record Google Business Profile details (name, address, phone, website, hours, categories, services).
 - [ ] Record all current DNS records (section 7 has them). Lower the TTL on apex and www to about 300 seconds a day or more in advance.
 - [ ] Keep the legacy hosting subscription active for at least 30 days after launch (rollback and access to the old form data).
 - [ ] Approve and apply the production config (`siteUrl`, `allowIndexing`), the redirects, the form connection and the preview-indexing guard on a **branch/preview first**.
@@ -233,7 +262,7 @@ Findings come from the repository and a local simulation: a scratch copy built w
 **Immediately after**
 
 - [ ] `curl -I` every legacy URL: expect the planned 301/308, 410 or 404 with one hop. Check `http://` and `www` variants.
-- [ ] Check `/robots.txt` (Allow plus Sitemap), `/sitemap.xml` (12 URLs), canonicals, `og:url`, and that no page has `noindex`. Spot check structured data in Google's Rich Results Test.
+- [ ] Check `/robots.txt` (Allow plus Sitemap), `/sitemap.xml` (14 URLs), canonicals, `og:url`, and that no page has `noindex`. Spot check structured data in Google's Rich Results Test.
 - [ ] Verify `X-Robots-Tag`/noindex is **still** present on preview and `*.vercel.app` hosts.
 - [ ] Submit `https://corridorcustomsllc.com/sitemap.xml` in Search Console (the DNS TXT should keep the domain property verified). Use URL Inspection on the home page and the main service pages.
 - [ ] Place a test phone call and a test form submission. Confirm email still works (MX unchanged).
@@ -250,4 +279,4 @@ Findings come from the repository and a local simulation: a scratch copy built w
 
 ## 10. Files created by this audit
 
-`docs/SEO-MIGRATION.md` (this file) and `docs/legacy-site/` (sitemap.xml, robots.txt, crawl.json, crawl.py, dns-and-redirect-snapshot.txt, pages/*.md, html/*.html.gz). No other file was modified.
+`docs/SEO-MIGRATION.md` (this file) and `docs/legacy-site/` (sitemap.xml, robots.txt, crawl.json, crawl.py, dns-and-redirect-snapshot.txt, pages/_.md, html/_.html.gz). The 2026-12-30 update changed only this file's text; the preserved legacy data is unchanged.

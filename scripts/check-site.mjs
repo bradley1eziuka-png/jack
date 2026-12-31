@@ -75,7 +75,7 @@ if (cfg.content.testimonials.length === 0)
     for (const key of ["intro", "focus", "checklist", "faqs", "projects"])
       if (!Array.isArray(p[key]) || p[key].length === 0)
         problems.push(`${where}: ${key} is missing`);
-    for (const key of ["kitchen", "bathroom", "basement", "handyman"])
+    for (const key of ["kitchen", "bathroom", "basement", "carpentry", "tile", "handyman"])
       if (!p.services?.[key]?.trim()) problems.push(`${where}: services.${key} is empty`);
     for (const id of p.projects ?? [])
       if (!projectIds.has(id)) problems.push(`${where}: unknown project id ${id}`);
